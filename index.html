@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#020306">
+<meta name="description" content="Explore Smridh Garg’s interactive portfolio of AI assistants, websites and gesture-controlled projects.">
+<title>Smridh Garg — Developer &amp; AI Builder</title>
+<link rel="icon" href="assets/sg.svg">
+<link rel="preload" href="assets/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/horizon.webp" as="image">
+<style>@font-face{font-family:Unbounded;src:url(assets/unbounded.woff2)}
+@font-face{font-family:Manrope;src:url(assets/manrope.woff2)}
+@font-face{font-family:Space;src:url(assets/space-grotesk.woff2)}
+@font-face{font-family:Mono;src:url(assets/mono.woff2)}
+:root{color-scheme:dark;--blue:#2563ff;--accent:#4083ff;--edge:5%;--gutter:7.35%;--head:clamp(80px,11.4svh,118px);--foot:clamp(74px,11.4svh,118px);--line:1px solid #d6e4ff38;--display:Unbounded,Arial,sans-serif;font:500 clamp(15px,1.12vw,21px)/1.55 Manrope,Arial,sans-serif;background:black;color:white;scroll-snap-type:y mandatory;scrollbar-width:none}
+::-webkit-scrollbar{width:0}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul{margin:0}
+body{overflow-x:clip}
+body.loading,body:has(dialog[open]){overflow:hidden}
+button,a,input{font:inherit;color:inherit;border:0;background:none;padding:0;text-decoration:none}
+a,button{cursor:pointer;touch-action:manipulation;transition:color .25s,background-color .25s,border-color .25s,box-shadow .25s,transform .28s}
+:focus-visible{outline:2px solid #87ceff;outline-offset:5px}
+::selection{background:#2e6eff;color:white}
+[hidden]{display:none!important}
+svg{display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:1.24em;height:1.24em;flex:none}
+#space,#space:after,#space video{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;transition:opacity 1s,filter 1s}
+#space{background:#010205;overflow:hidden}
+#space video{object-fit:fill;opacity:0;background:center/100% 100% no-repeat}
+#space video.current{opacity:1}
+#space:after{content:'';background:linear-gradient(90deg,#0009,#0004 42%,transparent 65%),linear-gradient(#0008,transparent 18%,transparent 81%,#000a)}
+#space.red{filter:hue-rotate(144deg) saturate(1.05)}
+#space.aqua{filter:hue-rotate(-25deg)}
+#stage{position:fixed;z-index:1;top:0;left:0;pointer-events:none;will-change:transform,opacity;aspect-ratio:1}
+#webgl,#still{display:block;position:absolute;inset:0;width:100%;height:100%}
+#still{display:none;object-fit:contain}
+#stage.off #still{display:block}
+#stage.off canvas{display:none}
+header,footer{position:fixed;z-index:5;left:0;width:100%;padding:0 var(--edge);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+header{top:0;height:var(--head);background:linear-gradient(#000a,transparent)}
+header>*,footer>*{pointer-events:auto}
+.brand{width:clamp(58px,4.5vw,94px);color:#fff;filter:drop-shadow(0 0 16px #7799ff25)}
+.brand svg{stroke:none;width:100%;height:auto}
+.brand:hover{color:#84bfff;transform:scale(1.07)}
+nav,.tools,.ask,#sound,.actions,.btn,.circle,.controls,.progress,#pager,#advance,.features,#steps,#contact,#skip{display:flex;align-items:center}
+nav{gap:clamp(22px,2.7vw,58px);position:absolute;left:47.2%;transform:translateX(-50%)}
+nav a{position:relative;color:#bec1c9;font-size:.925rem;font-weight:600;padding:.72em 0}
+nav a:hover,nav a.on{color:white}
+nav a:after{content:'';position:absolute;bottom:.03em;left:50%;width:1.45em;height:2px;background:var(--blue);box-shadow:0 0 12px #4e8bff8a;transform:translateX(-50%) scaleX(0);transition:transform .34s}
+nav a.on:after,nav a:hover:after{transform:translateX(-50%)}
+.tools{gap:clamp(18px,1.9vw,40px)}
+.ask,.circle,.btn{border:var(--line);justify-content:center;backdrop-filter:blur(12px);background:#10131a73}
+.ask{gap:.72em;font-weight:650;font-size:.925rem;padding:.78em 1.4em;border-radius:99px}
+.ask svg{color:#6aa4ff;width:1.32em;height:1.32em}
+.ask:hover,.btn:hover,.circle:hover{background-color:#1d2e4f96;border-color:#87b3ffad;transform:translateY(-2px)}
+#sound{justify-content:center;gap:3px;width:34px;height:42px}
+#sound i{height:6px;width:2px;background:currentColor;border-radius:2px}
+#sound i:nth-child(2){height:14px;animation-delay:-.5s}
+#sound i:nth-child(3){height:21px;animation-delay:-.2s}
+#sound i:nth-child(4){height:12px;animation-delay:-.7s}
+#sound i:nth-child(5){height:8px;animation-delay:-.32s}
+#sound[aria-pressed=true] i{background:#67aeff;animation-name:sound;animation-duration:.85s;animation-iteration-count:infinite;animation-direction:alternate}
+#sound:hover{color:#78adff}
+@keyframes sound{0%{transform:scaleY(1.4)}50%{transform:scaleY(.4)}100%{transform:scaleY(1.2)}}
+#menu{display:none}
+section{position:relative;min-height:100svh;min-height:100dvh;scroll-snap-align:start;display:flex;align-items:center;padding:var(--head) var(--gutter) var(--foot);pointer-events:none;--accent:#468bff}
+.copy{position:relative;z-index:2;width:51%;pointer-events:auto}
+.dock{position:absolute;left:72.2%;top:49.5%;width:min(56vw,92svh);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:auto;cursor:grab;touch-action:pan-y;user-select:none;clip-path:circle(45%)}
+.dock:active{cursor:grabbing}
+.eyebrow,.micro,#advance,.boot,#skip,.features,.credit{font:400 .747rem/1.6 Mono,monospace;letter-spacing:.13em;text-transform:uppercase}
+.eyebrow{display:flex;align-items:center;gap:1em;color:#c0d3f3;margin-bottom:2.1em}
+.eyebrow:before{content:'';width:2.5em;height:2px;background:var(--accent);box-shadow:0 0 12px #297aff63}
+.eyebrow b,.micro span:first-child{font-weight:400;color:var(--accent)}
+.roles{color:#d0dae9;letter-spacing:.16em;font-size:clamp(11px,.86vw,17px);margin-bottom:clamp(25px,3.5svh,53px)}
+.roles:before{width:2.65em;background:#397bff}
+.roles i{display:none}
+h1,h2{font-family:var(--display);text-transform:uppercase;font-weight:700;margin-left:-.048em;letter-spacing:-.052em;line-height:1.03}
+h1{font-size:clamp(76px,min(8.65vw,14.4svh),204px);font-weight:810;line-height:.945;letter-spacing:-.058em;width:max-content;color:white;background:linear-gradient(175deg,#fff 19%,#e9edf4 68%,#a3adbc 100%);background-clip:text;-webkit-text-fill-color:transparent}
+.motto{font:650 clamp(18px,min(1.65vw,3.1svh),36px)/1.27 Space,sans-serif;letter-spacing:.005em;text-transform:uppercase;margin:clamp(23px,3.4svh,48px) 0 0}
+.motto strong{color:#3e7bff;font-weight:700}
+.lead{color:#bbc1cc;line-height:1.67;font-size:clamp(16px,1.27vw,23px);max-width:27em;margin-top:1em;letter-spacing:.002em}
+#home .lead{font-size:clamp(15px,1.13vw,22px);max-width:28.9em;color:#b1b7c3;margin-top:clamp(12px,1.9svh,27px)}
+.actions,.copy>.btn{margin-top:clamp(26px,4svh,58px)}
+.actions{gap:1.05em}
+.btn{display:inline-flex;border-radius:.65em;gap:.88em;padding:1.1em 1.62em;font-size:.94rem;font-weight:650;letter-spacing:-.008em;line-height:1.4;white-space:nowrap}
+.btn svg{width:1.2em;height:1.2em;transition:transform .3s}
+.btn.primary{background:linear-gradient(120deg,#3576ff,#1655f6);border-color:#6392ff9c;box-shadow:0 5px 35px #184dff27,inset 0 1px #ffffff17;color:white}
+.btn.primary:hover{box-shadow:0 6px 37px #1754ff61,inset 0 0 20px #ffffff20;transform:translateY(-3px)}
+.btn:hover svg{transform:translateX(3px)}
+#home .primary svg{margin-left:.46em}
+#home .primary:hover svg{transform:translateY(3px)}
+footer{bottom:0;height:var(--foot);background:linear-gradient(0deg,#0008,transparent)}
+#advance{gap:1.15em;font-size:.69rem;letter-spacing:.19em;color:#bec7d4}
+.mouse{display:block;width:18px;height:28px;border-radius:1em;border:1.5px solid #d1d7e0;position:relative}
+.mouse:before{content:'';position:absolute;top:5px;left:6.5px;height:6px;width:2px;background:#5593ff;border-radius:3px;animation:scroll 2s infinite}
+@keyframes scroll{0%{transform:translateY(0);opacity:0}25%{opacity:1}90%,100%{transform:translateY(9px);opacity:0}}
+#pager{gap:.78em}
+.progress{font:400 .84rem Mono;gap:1.25em;color:#89909d;margin-right:1.35em}
+.progress i,.boot i{height:2px;background:#d4e2ff3d;width:clamp(65px,7.4vw,150px)}
+.progress i b,.boot b{display:block;height:100%;width:9.1%;background:#367aff;transition:width .6s}
+#number{color:#fff}
+.circle{width:2.85rem;height:2.85rem;border-radius:100%;color:white}
+.previous svg{transform:rotate(180deg)}
+h2{font-size:clamp(50px,min(5.3vw,10svh),125px)}
+em{font-style:normal;color:var(--accent)}
+h3{font:600 1.36rem/1.25 Space}
+.project h3{margin-top:1.25em;color:var(--accent)}
+.features{display:flex;flex-wrap:wrap;gap:1.5em;margin-top:2.45em;font-size:.72rem;letter-spacing:.08em}
+.features span:before{content:'';display:inline-block;width:.5em;height:.5em;background:var(--accent);margin:0 .8em .13em 0}
+#ultron{--accent:#ff5b4e}
+#ultron .primary{background:linear-gradient(135deg,#d83227,#982320);box-shadow:0 4px 28px #bf140736;border-color:#ff93855c}
+#gesture-game{--accent:#60e7f8}
+#ask h2,#websites h2,#end h2{font-size:clamp(36px,min(4.14vw,8svh),90px)}
+#websites .dock{width:min(58vw,97svh)}
+.micro{color:#939fb2;margin:1.5em 0}
+.stack{max-width:28em}
+.stack button,#steps button{display:flex;align-items:center;gap:1.15em;padding:.85em 0;border-top:1px solid #ffffff23;width:100%;color:#9da8b9;font-size:1.14em;font-weight:550;text-align:left}
+.stack button:before,#steps button:before{content:attr(data-num);font:400 .72em Mono}
+.stack button svg{margin-left:auto;opacity:.35}
+.stack button[aria-pressed=true],#steps button[aria-pressed=true],.stack button:hover,#steps button:hover{color:white}
+.stack button[aria-pressed=true]:before,#steps button[aria-pressed=true]:before{color:#609dff}
+.stack button[aria-pressed=true] svg{color:#609dff;opacity:1}
+#visit{margin-left:1em}
+#skillList,#suggestions{display:flex;flex-wrap:wrap;gap:.62rem;margin:2em 0}
+#skillList button,#suggestions button{padding:.66em 1.05em;border-radius:99px;border:var(--line);font-size:.92rem;background:#11172285;color:#bfcbde}
+#skillList button[aria-pressed=true],#skillList button:hover,#suggestions button:hover{background:#154bc641;border-color:#699fffbd;color:white}
+#selectedSkill{padding-left:1.5em;border-left:2px solid #2563ff;max-width:30em}
+#selectedSkill p{margin-top:.6em;color:#bec8d7}
+#steps{margin-top:2rem;width:min(100%,24em)}
+#steps button{font-size:1rem}
+#steps button[aria-pressed=true]:after{content:'';width:3em;height:2px;background:#4d89ff;margin-left:auto}
+#story{min-height:17em}
+#story h2{font-size:clamp(39px,min(4.7vw,8svh),92px)}
+#ask h2{font-size:clamp(34px,min(3.72vw,7svh),88px)}
+#chat{margin:1.85em 0 1.1em;max-height:27svh;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain;padding-right:.6em}
+#chat div{padding:.8em 1.1em;font-size:1rem;border-radius:1em 1em 1em .1em;background:#171f2cc7;max-width:91%;width:max-content;overflow-wrap:anywhere;white-space:pre-line}
+#chat div+div{margin-top:.65em}
+#chat .sent{background:#2354cf;margin-left:auto;border-radius:1em 1em .1em 1em}
+#question{border:1px solid #9cb4e56e;padding:.52em .55em .52em 1.18em;display:flex;gap:.5em;border-radius:1em;background:#070c17d9}
+#question:focus-within{border-color:#4588ff}
+#question input{outline:0;flex:auto;min-width:0}
+#question button{background:#2563ff;border-radius:.66em;width:2.44em;height:2.44em;display:grid;place-items:center}
+#suggestions{margin-top:1em;margin-bottom:0}
+#suggestions button{font-size:.8rem}
+#end .lead{font-size:1.4em}
+#contact{gap:1em;flex-wrap:wrap;margin-top:1.5em;color:#91b9ff}
+#contact:empty{display:none}
+#contact a:hover{text-decoration:underline}
+.credit{margin-top:3.5em;color:#aab4c6;letter-spacing:.09em}
+#intro{position:fixed;inset:0;z-index:10;background:black;display:none}
+.loading #intro{display:block}
+.loading #stage{z-index:11}
+.boot{position:absolute;left:50%;top:68%;transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;font-size:.72em;flex-wrap:wrap;width:min(80vw,350px);color:#c6d0de}
+.boot i{width:100%;margin-top:1em}
+.boot b{transition:none;background:#609aff}
+#skip{position:absolute;bottom:5%;right:var(--edge);font-size:.76em;gap:1.2em;padding:1em}
+#skip:hover{color:#9cd4ff}
+dialog{color:white;background:linear-gradient(145deg,#111927,#030407 80%);border:var(--line);width:min(570px,91vw);border-radius:1.4rem;padding:3em;max-height:90svh}
+dialog::backdrop{background:#010307a8;backdrop-filter:blur(10px)}
+dialog[open]{animation:appear .37s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(12px) scale(.96)}}
+.dismiss{position:absolute;right:1.25rem;top:1.25rem;width:2.34em;height:2.34em}
+dialog h2{font-size:2.45rem}
+dialog .lead{font-size:1rem}
+dialog ul{padding:0;margin:1.5em 0;list-style:none}
+dialog li{border-top:var(--line);padding:.77em 0;color:#cad4e5;font-size:.92em}
+dialog li:before{content:'+';color:#448aff;margin-right:1em}
+#zoom{width:min(90vw,112svh);padding:1.9em}
+#screen{width:100%;aspect-ratio:16/10;overflow:hidden;background:#000;border-radius:.6em}
+#screen canvas{width:100%;height:auto}
+.controls{justify-content:space-between;margin-top:1.3em;text-align:center}
+#hud{margin:0;width:100vw;max-width:none;max-height:none;height:100dvh;border:none;background:radial-gradient(ellipse at center,#09244d,#01050d 65%,#000);border-radius:0;padding:0;overflow:hidden;color:#9dd9ff;--hud:#47aeff}
+#holo,.overlay,.scan{position:absolute;inset:0}
+#holo:before{content:'';position:absolute;inset:0;background:linear-gradient(#4e99ff0c 1px,transparent 1px),linear-gradient(90deg,#4e99ff0c 1px,transparent 1px);background-size:52px 52px}
+#holo .dock{top:47%;left:50%;width:min(88vw,76svh);transform:translate(-50%,-50%);position:absolute}
+.scan{animation:scanner 5s linear infinite;pointer-events:none;z-index:2;height:24%;background:linear-gradient(transparent 40%,#49c1ff12);border-bottom:1px solid #5fbfff6e}
+@keyframes scanner{from{transform:translateY(-100%)}to{transform:translateY(430%)}}
+.overlay{padding:4vmin;font:400 .87em Mono;letter-spacing:.08em;pointer-events:none;z-index:2}
+.overlay button{pointer-events:auto}
+.overlay .btn{border-radius:.2em;background:#062246b5;border:1px solid #55b7ff6e;color:#b2dfff;letter-spacing:.06em;text-transform:uppercase;font-size:1em}
+.overlay .btn:hover,.overlay [aria-pressed=true]{background:#18518d}
+.hudtop{display:flex;align-items:center;justify-content:space-between}
+.hudtop h2{letter-spacing:.09em;font-size:clamp(1.15rem,2.25vw,3rem)}
+.readings{position:absolute;top:42%;font-size:.87em;text-transform:uppercase;min-width:18em}
+.readings p{padding:1em 0;border-bottom:1px solid #6cadfb44}
+.readings b{float:right;color:white}
+.commands{position:absolute;bottom:6%;left:0;width:100%;text-align:center}
+.commands .actions{justify-content:center;margin-top:2em}
+#rings{position:absolute;width:min(76svh,84vw);aspect-ratio:1;left:50%;top:47%;transform:translate(-50%,-50%)}
+#rings i{display:block;border-radius:50%;position:absolute;inset:0;border:1px dashed #74c8ff8c;animation:spin 30s linear infinite}
+#rings i:nth-child(2){inset:2%;border:5px solid transparent;border-top-color:#47b2ff77;border-bottom-color:#47b2ff77;animation:spin 9s linear infinite reverse}
+#rings i:nth-child(3){inset:7%;border:1px solid #74c8ff4f;border-left:3px solid #b7e0ff;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:1150px){
+ :root{--edge:4%;--gutter:6%}
+ nav{gap:1.95vw;left:45%}
+ .btn{padding:1.05em 1.23em}
+ #home .lead{max-width:min(28.9em,96%)}
+ #home .copy{width:55%}
+ .actions{gap:.85em}
+ .tools{gap:1em}
+}
+@media(max-width:970px){
+ nav{display:none}
+ #menu{display:grid;align-content:center;gap:6px;width:32px;height:40px}
+ #menu i{background:white;height:1px;width:24px;transition:transform .3s}
+ #menu[aria-expanded=true] i:first-child{transform:translateY(3.5px) rotate(45deg)}
+ #menu[aria-expanded=true] i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+ .menuOpen nav{display:flex;position:fixed;top:0;left:0;width:100%;transform:none;background:#03060efa;height:100dvh;flex-direction:column;justify-content:center;gap:0;animation:appear .3s}
+ .menuOpen nav a{font:550 1.5rem Unbounded}
+ .menuOpen .tools,.menuOpen .brand{position:relative}
+ .menuOpen #sound{visibility:hidden}
+ h1{font-size:8.92vw}
+ .btn{font-size:.86rem}
+ .actions{gap:.6em}
+}
+@media(max-width:760px),(max-aspect-ratio:9/10){
+ :root{--head:clamp(60px,8svh,86px);--foot:clamp(54px,7.6svh,78px);--edge:5.4%;--gutter:6%}
+ section{flex-direction:column;align-items:stretch;justify-content:center;padding-top:var(--head);padding-bottom:var(--foot)}
+ header{background:linear-gradient(black 5%,#000a,transparent)}
+ footer{background:linear-gradient(0deg,#000 15%,#000b,transparent)}
+ .brand{width:48px}
+ .tools{gap:.88em}
+ .ask{font-size:.82em;padding:.7em 1.1em}
+ #sound{transform:scale(.82)}
+ .dock,#websites .dock{position:relative;left:auto;top:auto;transform:none;width:min(97vw,43svh);align-self:center;margin:-3svh -20vw -2svh}
+ #home .dock{width:min(96vw,41svh);margin:-2.8svh -10vw -1.6svh}
+ #space video{height:61svh;object-fit:cover;object-position:81% 55%;mask-image:linear-gradient(black 72%,transparent 99%)}
+ #space:after{background:linear-gradient(#0005,transparent 15%,transparent 37%,#0008 49%,#000b)}
+ .copy,#home .copy{width:100%;max-width:540px;align-self:center}
+ #home .copy{text-align:center}
+ .eyebrow,.roles{font-size:clamp(9px,1.3svh,12px);letter-spacing:.117em;gap:.8em;margin-bottom:1.4em}
+ .roles{justify-content:center}
+ .roles:before,.roles:after{content:'';width:1.4em;height:1px;background:var(--blue)}
+ h1{font-size:min(15vw,8.6svh);margin:auto;line-height:.95}
+ .motto{font-size:clamp(15px,2svh,21px);margin-top:2.1svh}
+ .lead,#home .lead{font-size:clamp(13.5px,1.68svh,17px);line-height:1.54;margin-top:1.45svh}
+ #home .lead{margin-inline:auto;max-width:29em}
+ .actions,.copy>.btn{margin-top:2.46svh}
+ .actions{justify-content:center;gap:.73em}
+ .btn{font-size:clamp(11px,3.1vw,15px);padding:1.03em 1.2em;gap:.65em}
+ #home .primary svg{margin-left:.15em}
+ #advance{font-size:9px;gap:.82em}
+ .mouse{transform:scale(.77)}
+ .circle{height:2.4rem;width:2.4rem}
+ #pager{gap:.57em}
+ .progress{font-size:.78rem;gap:.7em;margin-right:.3em}
+ .progress i{width:9vw}
+ h2,#websites h2,#end h2,#ask h2,#story h2{font-size:clamp(29px,8.4vw,56px)}
+ .project h3{font-size:1.1rem;margin-top:1em}
+ .features{font-size:clamp(9px,2.5vw,12px);gap:1.16em;margin-top:1.6em}
+ .stack button,#steps button{font-size:1em;padding:.63em 0}
+ #skillList,#suggestions{margin:1em 0;gap:.39rem}
+ #skillList button,#suggestions button{font-size:.78rem;padding:.66em .86em}
+ #selectedSkill h3{font-size:1.14em}
+ #selectedSkill p{font-size:.88em}
+ #story{min-height:0}
+ #steps{margin-top:1.1em}
+ #ask .dock,#skills .dock{width:min(78vw,34svh)}
+ #ask .eyebrow{font-size:clamp(8.5px,2.2vw,11px)}
+ #chat{margin:1em 0;max-height:22svh}
+ #chat div{font-size:.88em}
+ #question input{font-size:16px}
+ #suggestions{margin-bottom:0}
+ #end .lead{font-size:1.15em}
+ .credit{margin-top:2em}
+ dialog,#zoom{padding:1.55em}
+ dialog h2{font-size:1.75em}
+ .dismiss{top:.82em;right:.87em}
+ .overlay{font-size:.65em}
+ .overlay .btn{padding:1em}
+ .readings{top:12%;left:5%;right:5%;display:grid;grid-template-columns:auto auto;gap:0 3em}
+ .commands{bottom:9%}
+ .commands .actions{gap:1em}
+ #rings,#holo .dock{top:51%;width:min(85vw,56svh)}
+}
+@media(max-height:700px) and (min-width:761px){
+ :root{--head:65px;--foot:64px}
+ h1{font-size:min(8.1vw,13svh)}
+ .eyebrow{margin-bottom:1.3em}
+ .motto{margin-top:2.7svh}
+ .actions,.copy>.btn{margin-top:2.7svh}
+ #home .lead{margin-top:1.4svh}
+ .btn{padding-block:.95em}
+}
+@media(max-width:370px){
+ :root{--edge:4%;--gutter:4%}
+ .tools{gap:.55em}
+ .progress i{width:6vw}
+ .btn{padding-inline:.85em}
+ .features{gap:.6em}
+ #home .dock{width:36svh}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#track{height:400vh;height:400dvh;position:relative;scroll-snap-align:start}
+#journey{position:sticky;top:0;scroll-snap-align:none}
+.stop{position:absolute;pointer-events:none;height:100vh;height:100dvh;width:1px;scroll-snap-align:start}
+body.menuOpen{overflow:hidden}
+main{overflow:clip}
+h1{font-weight:790;letter-spacing:-.035em;font-size:clamp(70px,min(8.35vw,14svh),204px)}
+h2{letter-spacing:-.04em}
+#steps{display:block}
+#home .lead{max-width:min(28.9em,97%)}
+#details{padding:2.15rem 2.6rem;scrollbar-width:thin}
+#details .eyebrow{margin-bottom:1em}
+.demo{margin:1.3em 0 0}
+.demo video{width:100%;aspect-ratio:8/3;border-radius:.55em;display:block;background:#030710}
+.demo>div{display:flex;align-items:center;justify-content:space-between;font-size:.8em}
+.demo .micro{font-size:.83em;margin:.62em 0}
+.demo button{color:#9bc3ff;padding:.35em .5em}
+.demo button:hover{color:white}
+#details ul{margin:.6em 0 1.2em}
+#details li{padding:.57em 0}
+#websites h2{font-size:min(3.9vw,7svh);overflow-wrap:anywhere}
+#skillList button:before{content:attr(data-num);font:400 .72em Mono;margin-right:.6em;color:#8eaeed}
+#selectedSkill{min-height:6.8em}
+@media(max-width:970px){h1{font-size:8.53vw}}
+@media(max-width:760px),(max-aspect-ratio:9/10){
+ h1{font-size:min(14.9vw,8.6svh)}
+ #steps{display:grid;grid-template-columns:1fr 1fr;gap:0 .6rem;width:100%}
+ #steps button{gap:.65em;font-size:.87em}
+ #steps button[aria-pressed=true]:after{display:none}
+ #steps button[aria-pressed=true]{border-color:var(--accent)}
+ #story h2{font-size:min(8.1vw,5.35svh)}
+ #websites h2{font-size:clamp(24px,7.1vw,44px)}
+ #details{padding:1.75em 1.45em}
+ #details h2{font-size:1.63rem}
+ #details .lead{font-size:.94em}
+ #home .lead{max-width:29em}
+ #skillList button{font-size:clamp(10px,2.7vw,13px)}
+ #selectedSkill{min-height:6em}
+}
+@media(max-width:760px) and (max-height:710px){
+ .dock,#home .dock,#websites .dock{width:34svh}
+ #skills .dock,#ask .dock,#journey .dock{width:27svh}
+ #steps button{font-size:.8em}
+ #suggestions button{padding:.45em .73em;font-size:.7rem}
+}
+@media(orientation:landscape) and (max-height:540px){
+ :root{font-size:12px;--head:50px;--foot:45px}
+ .brand{width:40px}
+ section{flex-direction:row;justify-content:start;align-items:center}
+ #home .copy,.copy{max-width:none;align-self:center;width:54%}
+ .dock,#home .dock,#skills .dock,#websites .dock,#ask .dock,#journey .dock{position:absolute;width:min(53vw,82svh);transform:translate(-50%,-50%);left:74%;top:50%;margin:0}
+ #space video{height:100%;mask-image:none}
+ #space:after{background:linear-gradient(90deg,#000b,transparent)}
+ #home .copy{text-align:left}
+ .roles,.actions{justify-content:flex-start}
+ .roles:after{display:none}
+ h1{font-size:min(8.1vw,12.5svh);margin-left:-.04em}
+ h2,#ask h2,#story h2,#end h2{font-size:min(4vw,7.25svh)}
+ .motto{font-size:3.6svh;margin-top:2.5svh}
+ .actions,.copy>.btn{margin-top:2.9svh}
+ .btn{padding:.75em 1.15em;font-size:1.33vw}
+ .eyebrow,.roles{font-size:9px;margin-bottom:1.1em}
+ .lead,#home .lead{font-size:clamp(11px,1.44vw,13px);margin-top:1.8svh;line-height:1.4;margin-left:0}
+ #steps{display:grid;grid-template-columns:1fr 1fr;gap:0 .6rem;width:100%;margin-top:.8em}
+ #steps button{font-size:.9em;gap:.6em}
+ #steps button:after{display:none}
+ #story{min-height:0}
+ #skillList,#suggestions{margin:.85em 0}
+ #skillList button,#suggestions button{font-size:11px;padding:.35em .75em}
+ #rings,#holo .dock{width:60svh;top:42%}
+ .commands{bottom:4%}
+ .commands .actions{margin-top:1em}
+}
+h1 span{letter-spacing:-.017em}
+#stage{mask-image:radial-gradient(ellipse at center,black 62%,transparent 73%)}
+#websites.longTitle h2{font-size:min(3.25vw,6svh)}
+#websites .copy{width:48%}
+#details .micro{font-size:11px}
+@media(min-width:971px) and (max-width:1120px){
+ nav{left:43.7%;gap:1.7vw}
+ nav a{font-size:.88rem}
+}
+@media(max-width:760px),(max-aspect-ratio:9/10){
+ #websites .copy{width:100%}
+ #websites.longTitle h2{font-size:min(6.17vw,3.8svh)}
+ #ask .dock{width:min(78vw,30svh)}
+ #chat{max-height:21svh}
+ #suggestions{gap:.38em}
+ #suggestions button{padding:.6em .8em;font-size:clamp(10px,2.64vw,12px)}
+}
+@media(max-width:370px) and (max-height:720px){
+ #ask .dock{width:23svh}
+ #suggestions button{padding:.49em .69em;font-size:10px}
+ #chat{max-height:17svh}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #websites .copy{width:50%}
+ #ask .dock{width:min(53vw,82svh)}
+ #suggestions button{font-size:10px}
+ .stack button{padding:.56em 0}
+ #websites h2,#websites.longTitle h2{font-size:1.72rem}
+ #websites .micro{margin:1em 0}
+ #selectedSkill{min-height:5.5em}
+}
+@media(max-width:380px) and (max-height:770px){
+ #websites .dock{width:31svh}
+ #ask .dock{width:22svh}
+ #websites .micro{margin:1em 0}
+}
+@media(max-width:335px){
+ #advance{font-size:8px;gap:.4em;letter-spacing:.11em;white-space:nowrap}
+ .progress{gap:.4em}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #chat{margin:.95em 0;max-height:18svh}
+ #suggestions{margin:.75em 0 0}
+ #suggestions button{font-size:10px;padding:.36em .59em}
+ #ask .eyebrow{margin-bottom:.6em}
+}
+@media(orientation:landscape) and (min-height:541px) and (max-width:760px){
+ .dock,#websites .dock{width:25svh}
+ #ask .dock{width:17svh}
+ #skills .dock{width:23svh}
+ .stack button,#steps button{padding:.44em 0}
+ #websites h2,#websites.longTitle h2{font-size:1.68rem}
+ #suggestions button{font-size:11px;padding:.45em .6em}
+}
+</style>
+</head>
+<body class="loading">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="mark" viewBox="0 0 101 48"><path fill="currentColor" d="M53 3H17L5 14 3 23l6 6h24l-5 6H2L0 45h33l12-11 2-9-6-6H17l6-6h22zM100 3H65L52 15l-5 21 7 9h34l6-26H72l-3 10h12l-2 6H60l5-19 4-3h23z"/></symbol>
+ <symbol id="spark" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M10 3q1 9 9 10-8 1-9 10-1-9-9-10Q9 12 10 3M19 0q.4 4.6 5 5-4.6.4-5 5-.4-4.6-5-5Q18.6 4.6 19 0"/></symbol>
+ <symbol id="upRight" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18M5 14l7 7 7-7"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+ <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+</svg>
+<div id="space" aria-hidden="true">
+ <video id="horizon" muted playsinline loop preload="auto" poster="assets/horizon.webp" src="assets/horizon.mp4" class="current"></video>
+ <video id="transit" muted playsinline loop preload="none" data-src="assets/transit.mp4"></video>
+ <video id="signal" muted playsinline loop preload="none" data-src="assets/signal.mp4"></video>
+</div>
+<div id="stage" aria-hidden="true"><img alt="" id="still"><canvas id="webgl"></canvas></div>
+<div id="intro" role="dialog" aria-label="Opening sequence">
+ <div class="boot"><span id="boottext">Initializing experience</span><span id="count">00%</span><i><b></b></i></div>
+ <button id="skip">Skip intro <svg><use href="#arrow"/></svg></button>
+</div>
+<header>
+ <a class="brand" href="#home" aria-label="Smridh Garg, home"><svg viewBox="0 0 101 48"><use href="#mark"/></svg></a>
+ <nav id="navigation" aria-label="Main">
+  <a href="#home" class="on">Home</a><a href="#about">About</a><a href="#jarvis">Projects</a><a href="#websites">Websites</a><a href="#skills">Skills</a><a href="#journey">Journey</a>
+ </nav>
+ <div class="tools">
+  <button id="sound" title="Turn sound on" aria-label="Sound" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button>
+  <a class="ask" href="#ask"><svg><use href="#spark"/></svg>Ask Smridh AI</a>
+  <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><i></i><i></i></button>
+ </div>
+</header>
+<main>
+ <section id="home" aria-label="Home">
+  <div class="dock"></div>
+  <div class="copy">
+   <div class="eyebrow roles"><i></i>Developer <b>/</b> AI Builder <b>/</b> Creator</div>
+   <h1>Smridh<br><span>Garg</span></h1>
+   <p class="motto">I don't just imagine the future.<br><strong>I build it.</strong></p>
+   <p class="lead">A seventh-grade developer exploring artificial intelligence, creative development and human-computer interaction.</p>
+   <div class="actions">
+    <a class="btn primary" href="#about">Explore My Universe<svg><use href="#down"/></svg></a>
+    <a class="btn" href="#jarvis"><svg><use href="#grid"/></svg>View My Projects</a>
+   </div>
+  </div>
+ </section>
+ <section id="about" data-film="transit">
+  <div class="dock"></div>
+  <div class="copy">
+   <div class="eyebrow">The creator</div>
+   <h2>Hi, I’m<br><em>Smridh.</em></h2>
+   <p class="lead">I’m in seventh grade. My favorite questions usually start with “What if?”</p>
+   <p class="lead">What if I could play a game with just my hands? What if my computer could take instructions like a teammate? I build things to find out.</p>
+   <a class="btn primary" href="#jarvis">Explore my projects<svg><use href="#arrow"/></svg></a>
+  </div>
+ </section>
+ <section class="project" id="jarvis" data-film="signal">
+  <div class="dock"></div>
+  <div class="copy">
+   <div class="eyebrow">Project 01 <b>/</b> 04</div>
+   <h2>JARVIS</h2>
+   <h3>Personal AI assistant</h3>
+   <p class="lead">An AI assistant that lets me give my computer instructions in everyday language and control it with intelligent commands.</p>
+   <div class="features"><span>Command input</span><span>Computer control</span></div>
+   <button class="btn primary info" data-id="0">Project details<svg><use href="#plus"/></svg></button>
+  </div>
+ </section><section class="project" id="ultron" data-film="horizon">
+  <div class="dock"></div>
+  <div class="copy">
+   <div class="eyebrow">Project 02 <b>/</b> 04</div>
+   <h2>ULTRON</h2>
+   <h3>Intelligent automation</h3>
+   <p class="lead">An assistant for exploring how AI can take on repetitive tasks and make everyday computer work easier.</p>
+   <div class="features"><span>Task automation</span><span>Digital interaction</span></div>
+   <button class="btn primary info" data-id="1">Project details<svg><use href="#plus"/></svg></button>
+  </div>
+ </section><section class="project" id="gesture-game" data-film="signal">
+  <div class="dock"></div>
+  <div class="copy">
+   <div class="eyebrow">Project 03 <b>/</b> 04</div>
+   <h2>Gesture<br>Game</h2>
+   <h3>Interactive gaming</h3>
+   <p class="lead">A game that turns the space in front of a camera into a controller. Physical hand movements become actions on screen.</p>
+   <div class="features"><span>Hand tracking</span><span>Motion controls</span></div>
+   <button class="btn primary info" data-id="2">Project details<svg><use href="#plus"/></svg></button>
+  </div>
+ </section><section class="project" id="gesture-desktop" data-film="horizon">
+  <div class="dock"></div>
+  <div class="copy">
+   <div class="eyebrow">Project 04 <b>/</b> 04</div>
+   <h2>Gesture<br>Desktop</h2>
+   <h3>Spatial computing</h3>
+   <p class="lead">A way to control my laptop with a wave or a pinch. Hand movements take the place of familiar mouse actions.</p>
+   <div class="features"><span>Gesture recognition</span><span>Pointer control</span></div>
+   <button class="btn primary info" data-id="3">Project details<svg><use href="#plus"/></svg></button>
+  </div>
+ </section>
+ <section id="websites" data-film="transit">
+  <div class="dock"></div>
+  <div class="copy">
+   <div class="eyebrow">Website showcase</div>
+   <h2 id="webtitle" aria-live="polite">Mori</h2>
+   <p class="micro">Concept preview <span> / </span> <span id="webcount">01 of 04</span></p>
+   <div id="webList" class="stack" role="group" aria-label="Choose website"></div>
+   <button class="btn" id="fullPreview">Expand preview<svg><use href="#upRight"/></svg></button>
+   <a class="btn primary" id="visit" target="_blank" rel="noopener" hidden>Visit site<svg><use href="#upRight"/></svg></a>
+  </div>
+ </section>
+ <section id="skills" data-film="signal">
+  <div class="dock"></div>
+  <div class="copy">
+   <div class="eyebrow">Technology universe</div>
+   <h2>My skills</h2>
+   <div id="skillList" role="group" aria-label="Explore a skill"></div>
+   <div id="selectedSkill" aria-live="polite"><h3></h3><p></p></div>
+  </div>
+ </section>
+ <section id="journey" data-film="transit">
+  <div class="dock"></div>
+  <div class="copy">
+   <div class="eyebrow">My journey</div>
+   <div id="story" aria-live="polite"><h2></h2><p class="lead"></p></div>
+   <div id="steps" aria-label="Journey milestones" role="group"></div>
+  </div>
+ </section>
+ <section id="ask" data-film="signal">
+  <div class="dock"></div>
+  <div class="copy">
+   <div class="eyebrow">Preprogrammed portfolio assistant</div>
+   <h2>Ask <em>Smridh AI</em></h2>
+   <div id="chat" role="log" tabindex="0" aria-label="Chat history" aria-live="polite"><div class="reply">What would you like to know about Smridh? Ask about his projects, websites or interests.</div></div>
+   <form id="question"><input name="message" required maxlength="240" autocomplete="off" placeholder="Ask a question…" aria-label="Your question"><button type="submit" aria-label="Send question"><svg><use href="#arrow"/></svg></button></form>
+   <div id="suggestions"></div>
+  </div>
+ </section>
+ <section id="end">
+  <div class="dock"></div>
+  <div class="copy">
+   <h2>The future is<br>still <em>loading.</em></h2>
+   <p class="lead">Let's build something extraordinary.</p>
+   <div id="contact"></div>
+   <a class="btn" href="#home">Return to top<svg style="transform:rotate(180deg)"><use href="#down"/></svg></a>
+   <p class="credit">Designed &amp; Built by Smridh Garg</p>
+  </div>
+ </section>
+</main>
+<footer>
+ <button id="advance"><span class="mouse"></span><span id="hint">Scroll to explore</span></button>
+ <div id="pager">
+  <div class="progress"><span id="number">01</span><i><b></b></i><span>11</span></div>
+  <button class="circle previous" aria-label="Previous scene"><svg><use href="#arrow"/></svg></button>
+  <button class="circle next" aria-label="Next scene"><svg><use href="#arrow"/></svg></button>
+ </div>
+</footer>
+<dialog id="details" aria-label="Project details">
+ <button class="circle dismiss" aria-label="Close details" autofocus><svg><use href="#close"/></svg></button>
+ <div class="eyebrow"></div>
+ <h2></h2>
+ <p class="lead"></p>
+ <div class="demo">
+  <video id="demoFilm" preload="none" loop muted playsinline aria-label="Animated project concept"></video>
+  <div><span class="micro">Concept animation</span><button id="playDemo">Pause</button></div>
+ </div>
+ <ul></ul>
+ <button class="btn primary" id="interact"></button>
+</dialog>
+<dialog id="zoom" aria-label="Website concept preview">
+ <button class="circle dismiss" aria-label="Close preview" autofocus><svg><use href="#close"/></svg></button>
+ <div class="eyebrow">Concept preview</div>
+ <div id="screen"></div>
+ <div class="controls">
+  <button class="circle previous" aria-label="Previous website"><svg><use href="#arrow"/></svg></button>
+  <h3></h3>
+  <button class="circle next" aria-label="Next website"><svg><use href="#arrow"/></svg></button>
+ </div>
+</dialog>
+<dialog id="hud" aria-label="JARVIS mode">
+ <div id="holo"></div>
+ <div class="scan"></div>
+ <div class="overlay">
+  <div class="hudtop"><h2>J.A.R.V.I.S.</h2><button class="btn" id="exit" autofocus>Exit mode <svg><use href="#close"/></svg></button></div>
+  <div class="readings">
+   <p>Interface <b>SG / 01</b></p>
+   <p>Local time <b id="localtime"></b></p>
+   <p>Viewport <b id="display"></b></p>
+   <p>Graphics <b id="gpu"></b></p>
+  </div>
+  <div id="rings"><i></i><i></i><i></i></div>
+  <div class="commands">
+   <p id="terminal" role="status">Initializing JARVIS…</p>
+   <div class="actions"><button class="btn" id="scanBtn">Run scan</button><button class="btn" id="pulseBtn" aria-pressed="false">Boost core</button><button class="btn" id="colorBtn">Change spectrum</button></div>
+  </div>
+ </div>
+</dialog>
+<script>
+/* Optional public links. Leave a value empty to hide it. Use full https links for sites and profiles. */
+const PROFILE = {
+ websites: { "Mori":"", "Garg Homeopathy Clinic":"", "Dr Rajat Garg":"", "Ala Matrix":"" },
+ contact: { Email:"", GitHub:"", LinkedIn:"", Instagram:"" }
+}
+</script>
+<script src="assets/three.js"></script>
+<script>
+// Shared WebGL stage. Units are in camera space, with five units visible at the origin.
+const TAU = Math.PI*2, sin=Math.sin, cos=Math.cos
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(x,b)), mix=(a,b,t)=>a+(b-a)*t
+const vec=(...v)=>new T.Vector3(...v)
+const group=parent=>{let g=new T.Group();parent?.add(g);return g}
+function mesh(parent,geometry,material,x=0,y=0,z=0){
+  let m=new T.Mesh(geometry,material);m.position.set(x,y,z);parent.add(m);return m
+}
+const basic=(color,props)=>new T.MeshBasicMaterial({color,...props})
+function texture(w,h,paint){
+  const c=document.createElement('canvas');c.width=w;c.height=h
+  paint(c.getContext('2d'),w,h)
+  const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;return map
+}
+const flareMap=texture(128,128,ctx=>{
+  const grad=ctx.createRadialGradient(64,64,0,64,64,64)
+  ;[[0,1],[.08,.85],[.25,.44],[.53,.12],[.8,.025],[1,0]].forEach(([stop,a])=>grad.addColorStop(stop,'rgba(255,255,255,'+a+')'))
+  ctx.fillStyle=grad;ctx.fillRect(0,0,128,128)
+})
+function flare(parent,color,size,intensity=1,x=0,y=0,z=0,aspect=1,depth=true){
+  let m=new T.Sprite(new T.SpriteMaterial({map:flareMap,color,opacity:intensity,transparent:true,blending:T.AdditiveBlending,depthTest:depth,depthWrite:false}))
+  m.position.set(x,y,z);m.scale.set(size*aspect,size,1);parent.add(m);return m
+}
+let seed=278
+function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+const scratchMap=texture(512,512,(ctx,w,h)=>{
+  let data=ctx.createImageData(w,h)
+  for(let i=0;i<w*h*4;i+=4){
+    data.data[i]=rand()*255;data.data[i+1]=rand()*255;data.data[i+2]=rand()*255;data.data[i+3]=255
+  }ctx.putImageData(data,0,0)
+})
+scratchMap.wrapS=scratchMap.wrapT=T.RepeatWrapping
+scratchMap.colorSpace=''
+const shared={
+ time:{value:0}, tint:{value:vec(.045,.34,1)}, lightPos:{value:vec(0,0,0)},
+ grain:{value:scratchMap}, power:{value:1},boost:{value:0}
+}
+const vertex=`
+varying vec3 vP,vN,vObject;
+varying vec2 st;
+void main(){
+ vec4 p=modelMatrix*vec4(position,1.);
+ vP=p.xyz;vObject=position;vN=normalize((vec4(normalMatrix*normal,0.)*viewMatrix).xyz);
+ st=uv;
+ gl_Position=projectionMatrix*viewMatrix*p;
+}`
+const common=`
+uniform float time,power,boost;
+uniform sampler2D grain;
+uniform vec3 tint,lightPos;
+varying vec3 vP,vN,vObject;
+varying vec2 st;
+float sat(float x){return clamp(x,0.,1.);}
+float swing(float k){return .5+.5*sin(k);}
+float spot(vec3 dir,vec3 light,float exponent){return pow(max(0.,dot(dir,normalize(light))),exponent);}
+float band(float x,float w,float f){return 1.-smoothstep(w-f,w+f,abs(x));}
+`
+const metalFragment=common+`
+uniform float finish;
+void main(){
+ vec3 V=normalize(cameraPosition-vP);
+ vec3 N=normalize(vN);
+ if(!gl_FrontFacing)N=-N;
+ vec3 hash=texture2D(grain,st*vec2(.5,1.)).rgb-.5;
+ float brushes=texture2D(grain,st*vec2(.055,1.9)).r-.5;
+ vec3 R=reflect(-V,normalize(N+hash*.009+brushes*.007));
+ float rim=pow(1.-max(0.,dot(V,N)),3.);
+ float top=spot(R,vec3(-.6,.95,.35),5.);
+ float strip=band(R.y+.17*R.x-.64,.14,.11);
+ float cut=band(R.y+.17*R.x-.66,.105,.022);
+ float key=spot(R,vec3(-.64,.76,.45),19.);
+ float key2=spot(R,vec3(.33,.55,-.76),7.);
+ float right=spot(R,vec3(.98,.35,-.07),10.);
+ float left=spot(R,vec3(-.92,-.25,.05),13.);
+ float floorLight=spot(R,vec3(.44,-.93,-.16),10.);
+ float horizontal=band(R.y+.62,.04,.028);
+ float warm=spot(R,vec3(.8,-.3,.59),21.);
+ vec3 body=vec3(.69,.78,.94)*(.055+.15*sat(N.y+.3)+.09*sat(-N.x));
+ vec3 refl=vec3(.83,.90,1.)*(top*.4+key*1.36+strip*.23+cut*(.18+top*.45)+key2*.68+warm*.34);
+ refl+=vec3(.71,.84,1.)*(left*.89+right*1.2+floorLight*.7+horizontal*.22);
+ refl+=vec3(.97,.99,1.)*(band(R.x+.32,.025,.015)*sat(R.z)*.4+spot(R,vec3(-.7,-.55,.4),77.)*1.15);
+ refl+=tint*(spot(R,vec3(-.57,.2,-.8),21.)+spot(R,vec3(.81,-.55,-.4),12.)*1.35+sat(-R.z)*.21);
+ vec3 d=lightPos-vP;
+ float l=max(.01,length(d));
+ float lamp=sat(dot(N,d/l));
+ float bounced=(.18*lamp+spot(R,d,6.)*.95+.25*lamp*lamp)*(1.0/(.19+l*l));
+ vec3 col=(body*finish+refl*(.16+.84*finish))*(1.+brushes*.33+hash.r*.17);
+ col+=tint*power*bounced*(.67+boost);
+ col+=rim*vec3(.56,.74,1.)*(.15+finish*.3);
+ float edge=spot(N,vec3(-.4,.83,-.18),7.)+spot(N,vec3(.97,.46,.18),16.);
+ col+=vec3(.48,.67,1.)*edge*.32;
+ // Occlusion inside the nested races, grazing light on the exposed edge
+ float ao=mix(.44,1.,smoothstep(-.45,.95,vP.z+vP.y*.26));
+ float scratch=texture2D(grain,st*vec2(.13,4.)).b;
+ col*=.85*ao*(.91+scratch*.16+.045*hash.y);
+ col=pow(max(col,vec3(0.)),vec3(1.36));
+ col+=vec3(.37,.55,1.)*pow(rim,2.)*.81;
+ col+=vec3(.76,.84,1.)*spot(R,vec3(-.9,.43,.16),80.)*1.4;
+ gl_FragColor=vec4(col,1.);
+}`
+const materials=new Map()
+function metal(finish=.6){
+ if(!materials.has(finish))materials.set(finish,new T.ShaderMaterial({uniforms:{...shared,finish:{value:finish}},vertexShader:vertex,fragmentShader:metalFragment,side:T.DoubleSide}))
+ return materials.get(finish)
+}
+const alloy=metal(.84),chrome=metal(1.18),titanium=metal(.49),graphite=metal(.19),black=metal(.046),ink=basic(0x010309),white=basic(0xeaf6ff)
+const led=new T.ShaderMaterial({uniforms:shared,vertexShader:vertex,fragmentShader:common+`
+void main(){
+ float br=.88+.21*sin(time*2.+vP.x*2.9)+boost*.32;
+ gl_FragColor=vec4(tint*br*1.72+vec3(.105)*br*br,1.);
+}`,side:T.DoubleSide})
+const plasma=new T.ShaderMaterial({uniforms:shared,vertexShader:vertex,fragmentShader:common+`
+float noise(vec3 p){
+ vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ vec2 uv=i.xy+vec2(37.,17.)*i.z+f.xy;
+ vec2 a=texture2D(grain,(uv+.5)/512.).yx;
+ return mix(a.x,a.y,f.z);
+}
+float clouds(vec3 p){
+ return noise(p)*.52+noise(p*2.17)*.26+noise(p*4.33)*.135+noise(p*9.2)*.069+noise(p*20.)*.03;
+}
+void main(){
+ vec3 v=normalize(cameraPosition-vP),n=normalize(vN);
+ float f=max(.0,dot(n,v));
+ vec3 p=normalize(vObject);
+ float k=clouds(p*3.+vec3(.21*time,.0,-.13*time));
+ float fire=clouds(p*5.+4.*k+time*.23);
+ float arc=.014/(.011+abs(fire-.49));
+ float core=pow(f,15.);
+ float v1=pow(1.-f,2.);
+ float intensity=.1+core*1.8+fire*fire+.5*arc+v1*2.;
+ vec3 color=tint*intensity*1.29+vec3(.98)*max(0.,intensity-1.2)*1.2;
+ gl_FragColor=vec4(color,1.);
+}`})
+function tube(parent,R,r,mat,arc=TAU,start=0,z=0){
+ let m=mesh(parent,new T.TorusGeometry(R,r,8,Math.max(12,Math.ceil(128*arc/TAU)),arc),mat,0,0,z)
+ m.rotation.z=start;return m
+}
+function box(p,x,y,z,w,h,d,mat,bevel=0){
+ return mesh(p,bevel?new T.RoundedBoxGeometry(w,h,d,1,bevel):new T.BoxGeometry(w,h,d),mat,x,y,z)
+}
+// Machine a ring segment with chamfered edges from a curved solid.
+function arc(p,r,w,d,a,len,z,mat,b=.012,skew=0){
+ b=Math.min(b,w*.35,d*.35,len*r*.25)
+ const count=Math.max(1,Math.ceil(42*len))
+ const shape=[[-w/2+b,d/2],[w/2-b,d/2],[w/2,d/2-b],[w/2,-d/2+b],[w/2-b,-d/2],[-w/2+b,-d/2],[-w/2,-d/2+b],[-w/2,d/2-b]]
+ let pos=[],nor=[],uv=[],idx=[]
+ for(let j=0;j<8;j++){
+  let s=shape[j],t=shape[(j+1)%8],nr=s[1]-t[1],nz=t[0]-s[0],mag=Math.hypot(nr,nz)
+  if(!mag)continue
+  let k=pos.length/3
+  for(let i=0;i<=count;i++){
+   for(let [x,y] of [s,t]){
+    let q=a+i*len/count+skew*(x+y)
+    pos.push((r+x)*cos(q),(r+x)*sin(q),z+y);nor.push(nr*cos(q)/mag,nr*sin(q)/mag,nz/mag)
+    uv.push(q*r*.63,3.1*(x-y))
+   }
+   if(i<count){let l=k+i*2;idx.push(l,l+1,l+2,l+1,l+3,l+2)}
+  }
+ }
+ if(len<TAU-.001)for(let end=0;end<2;end++){
+  let k=pos.length/3,q=a+end*len
+  for(let [x,y] of shape){
+   let v=q+skew*(x+y)
+   pos.push((r+x)*cos(v),(r+x)*sin(v),z+y);nor.push((1-end*2)*sin(q),(end*2-1)*cos(q),0);uv.push(x,y)
+  }
+  for(let i=1;i<7;i++)if(!end)idx.push(k,k+i,k+i+1);else idx.push(k,k+i+1,k+i)
+ }
+ const geo=new T.BufferGeometry()
+ for(let [name,data,n] of [['position',pos,3],['normal',nor,3],['uv',uv,2]])geo.setAttribute(name,new T.Float32BufferAttribute(data,n))
+ geo.setIndex(idx);return mesh(p,geo,mat)
+}
+function batch(p){
+ const buckets=new Map()
+ for(let obj of [...p.children]){
+  if(!obj.isMesh||obj.material.transparent)continue
+  obj.updateMatrix()
+  let geo=obj.geometry
+  if(!geo.index)geo.setIndex(Array.from({length:geo.attributes.position.count},(_,i)=>i))
+  geo.applyMatrix4(obj.matrix)
+  if(!buckets.has(obj.material))buckets.set(obj.material,[])
+  buckets.get(obj.material).push(geo);p.remove(obj)
+ }
+ for(let [mat,geos] of buckets)mesh(p,T.mergeGeometries(geos),mat)
+ return p
+}
+function each(n,fn){for(let i=0;i<n;i++)fn(i*TAU/n,i,TAU/n)}
+function radial(p,r,z,a,w,h,d,m){
+ const b=box(p,r*cos(a),r*sin(a),z,w,h,d,m)
+ b.rotation.z=a;return b
+}
+function dust(p,count=800,r=2.45,c=0x8bbfff,size=.012){
+ const pos=[]
+ for(let i=0;i<count;i++){
+  let a=rand()*TAU,R=r*(.8+rand()*.42)
+  pos.push(R*cos(a),R*sin(a),(rand()-.5)*1.4)
+ }
+ let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+ let pts=new T.Points(g,new T.PointsMaterial({size,color:c,transparent:true,opacity:.83,blending:T.AdditiveBlending,depthWrite:false}))
+ p.add(pts);return pts
+}
+function nucleus(p,r=.65,col=0x056aff){
+ let globe=mesh(p,new T.SphereGeometry(r,52,36),plasma)
+ let light=flare(p,col,6*r,.76,0,0,r*.7)
+ flare(p,col,4.4*r,.49,0,0,r*1.02,1,false)
+ flare(p,col,.23*r,.53,0,0,r*1.12,15,false)
+ flare(p,0xe6feff,.075*r,.7,0,0,r*1.12,40,false)
+ return t=>{globe.rotation.set(.18*t,.31*t,0);light.material.opacity=1+.13*sin(t*3)+.3*shared.boost.value}
+}
+function orbit(p,r,rx,ry,rz,m,points=3){
+ let ring=group(p);ring.rotation.set(rx,ry,rz)
+ tube(ring,r,.0035,m,TAU*.93)
+ each(points,(a,i)=>{
+  let x=cos(a)*r,y=sin(a)*r
+  mesh(ring,new T.SphereGeometry(.022,10,8),white,x,y,0)
+  flare(ring,0x2c89ff,.44,1.2,x,y,.025)
+ })
+ return ring
+}
+
+function bearing(p,R,w,d,count,variant=0){
+ const axis=group(p),rotor=group(axis)
+ // Dark central race, two raised rails, exposed luminous gasket
+ arc(rotor,R,w*.86,d*.8,0,TAU,0,black)
+ for(let s of [-1,1]){
+  arc(rotor,R-w*.38,w*.15,d*.98,0,TAU,0,titanium)
+  arc(rotor,R+w*.39,w*.09,d*.96,0,TAU,0,chrome)
+  arc(rotor,R-w*.22,w*.075,.018,0,TAU,s*d*.41,led)
+  tube(rotor,R-w*.49,.009,led,TAU,0,d*.28*s)
+ }
+ arc(rotor,R+w*.46,w*.04,d*.08,0,TAU,-d*.08,led)
+ // Interlocking shield plates, inlays, vents, latches and screw heads
+ each(count,(a,i,step)=>{
+  let width=step*(i%3===0?.79:.961),slope=.19*(i%2?1:-1)
+  const primary=i%3===1?graphite:(i%4===2?chrome:alloy)
+  arc(rotor,R+.055*w,w*.47,d*.23,a,width,d*.429,primary,.016,slope)
+  arc(rotor,R-.34*w,w*.154,d*.115,a+.008,step-.018,d*.466,i%2?chrome:graphite,.008)
+  if(i%2===1)arc(rotor,R-.34*w,w*.063,.012,a+.04,width*.5,d*.529,led)
+  arc(rotor,R+w*.475,w*.18,d*.46,a,width,d*.21,primary,.024,slope)
+  arc(rotor,R+w*.475,w*.185,d*.321,a+.012,width-.02,-d*.29,i%2?titanium:alloy,.018,slope)
+  arc(rotor,R-w*.475,w*.09,d*.46,a+.02,width-.04,0,i%2?graphite:titanium,.007)
+  arc(rotor,R+w*.58,w*.02,d*.048,a+.032,width*.47,d*.078,i%2?black:led,.002,slope)
+  arc(rotor,R-w*.56,.028,d*.24,a,step*.9,-.04,graphite)
+  if(i%2===0){
+   arc(rotor,R+w*.58,.022,d*.24,a+width*.28,width*.55,-d*.308,black,.005,slope)
+   for(let j=0;j<7;j++)arc(rotor,R+w*.62,.019,d*.175,a+width*(.33+.054*j),.012,-d*.31,j<2?led:titanium,.004,slope)
+  }
+  for(let j=0;j<3;j++)arc(rotor,R+w*.58,.018,d*.21,a+width*.08+j*.024,.012,d*.23,j===0?led:black,.004,slope)
+  arc(rotor,R+w*.58,.023,.018,a+width*.34,width*.61,d*.303,graphite,.003,slope)
+  if(i%3===0){
+   arc(rotor,R,.55*w,d*.98,a+step*.812,step*.14,0,black,.012,slope)
+   for(let j=0;j<3;j++)arc(rotor,R,w*.36,.04,a+step*(.823+.045*j),.009,d*.495,j===0?led:chrome,.003,slope)
+  }
+  if(i%3===1){
+   arc(rotor,R+w*.04,.23*w,.009,a+.033,width*.63,.55*d,black,.002,slope)
+   arc(rotor,R+w*.04,.075*w,.012,a+.041,width*.53,.557*d,led,.003,slope)
+   const x=(R+w*.04)*cos(a+width*.32),y=(R+w*.04)*sin(a+width*.32)
+   flare(rotor,0x106bff,.54,.85,x,y,.61*d)
+  }else{
+   arc(rotor,R-w*.056,.014,.012,a+.03,width*.57,.55*d,graphite,.002,slope)
+   for(let j=0;j<5;j++)radial(rotor,R+.05*w,.55*d,a+.04+j*.018,w*.21,.014,.018,j==0?led:black)
+  }
+  for(let v of [.12,.91]){
+   let b=a+width*v
+   for(let [z,rad,material] of [[d*.538,.019,black],[d*.555,.011,titanium]]){
+    mesh(rotor,new T.CylinderGeometry(rad,rad,.015,6),material,(R+w*.186)*cos(b),(R+w*.186)*sin(b),z).rotation.x=Math.PI/2
+   }
+  }
+ })
+ each(count*8,(a,i,step)=>radial(rotor,R-w*.563,.056,a,.056,.016,d*.29,i%10==0?led:graphite))
+ batch(rotor)
+ if(!variant){
+  let ticks=group(axis)
+  each(6,(a,i,s)=>{
+   arc(ticks,R+.225,.047,.138,a,s*.74,.14,i%2?graphite:alloy,.012,-.31)
+   arc(ticks,R+.253,.024,.019,a+.03,s*.37,.13,i%2?led:titanium,.005,-.31)
+   arc(ticks,R+.215,.037,.082,a+.04,s*.89,-.17,titanium,.01,.33)
+  })
+  each(240,(a,i)=>radial(ticks,R+w*.66,0,a,i%10?.028:.088,.005,.008,i%10?titanium:led));batch(ticks)
+ }
+ return {axis,rotor}
+}
+function buildCore(root){
+ let engine=group(root),sun=nucleus(engine,.505)
+ const A=bearing(engine,1.827,.33,.662,12),B=bearing(engine,1.344,.3,.475,10,1)
+ const C=group(engine),D=group(engine)
+ for(let r of [.588,.68,.727,.938,1.026]){
+  tube(C,r,.019,r==.68||r==.938?led:chrome,TAU,0,.08)
+  tube(C,r-.032,.011,graphite,TAU,0,-.08)
+ }
+ each(30,(a,i,l)=>{
+  arc(C,.83,.172,.163,a,l*.89,.075,i%3?graphite:alloy,.014,.4)
+  arc(C,.816,.105,.04,a,l*.53,.167,i%5?black:led,.014,.4)
+  arc(C,.775,.047,.021,a,l*.5,.192,i%3?chrome:led,.004)
+  arc(C,.989,.081,.196,a,l*.76,0,i%2?alloy:titanium,.01,.09)
+ })
+ each(120,(a,i)=>radial(C,.646,.07,a,.082,.009,.078,i%4?alloy:led))
+ batch(C)
+ each(9,(a,i,l)=>{
+  arc(D,1.085,.06,.07,a,l*.8,0,i%2?led:chrome)
+  arc(D,1.141,.022,.12,a+.07,l*.73,0,chrome)
+ });batch(D)
+ const o1=orbit(root,2.51,1.22,-.42,.5,titanium,4)
+ const o2=orbit(root,2.32,-.69,-.57,1,titanium)
+ const o3=orbit(root,2.64,-1.25,.42,0,led,2)
+ const specks=dust(root,660,2.26,0x70acff,.012)
+ let debris=group(root)
+ for(let i=0;i<78;i++){
+  const theta=rand()*TAU,r=2.18+rand()*.78,size=.011+Math.pow(rand(),3)*.079
+  let m=mesh(debris,new T.IcosahedronGeometry(size,0),i%2?graphite:titanium,r*cos(theta),r*sin(theta),rand()*2-1)
+  m.rotation.set(rand(),rand(),rand());m.scale.set(.57,rand()+.46,.67)
+ }
+ batch(debris)
+ flare(root,0x095fff,5,1.29,0,.1,-1.5)
+ return (t,phase)=>{
+  sun(t)
+  A.axis.rotation.set(.68+.14*sin(.34*t),-.71+.14*sin(.49*t),.1)
+  B.axis.rotation.set(-.7+.14*cos(.38*t),-.42+.23*sin(.41*t),0)
+  A.rotor.rotation.z=.13+t*.082+phase
+  B.rotor.rotation.z=.34-t*.129-phase
+  C.rotation.set(.15*cos(t*.56),-.25*sin(t*.4),t*.22+phase)
+  D.rotation.set(.41*cos(t*.35),.56*sin(t*.37),-.33*t-phase)
+  o1.rotation.z=t*.12;o2.rotation.z=-t*.15;o3.rotation.z=.28*t
+  o1.rotation.y=-.44+.24*cos(.3*t);o2.rotation.x=-.8+.18*sin(.3*t)
+  o3.rotation.y=.6+.3*sin(.24*t)
+  debris.rotation.z=.06*t;specks.rotation.z=-.044*t
+  engine.rotation.z=.14*sin(.25*t)
+ }
+}
+
+// Each scene is built on demand. Its return function animates the moving parts.
+function extrusion(parent,outline,depth,material,bevel=.022){
+ const shape=new T.Shape()
+ outline.forEach(([x,y],i)=>i?shape.lineTo(x,y):shape.moveTo(x,y))
+ shape.closePath()
+ let geometry=new T.ExtrudeGeometry(shape,{depth,bevelThickness:bevel,bevelSize:bevel,bevelSegments:3,steps:1})
+ return mesh(parent,geometry,material,0,0,-depth/2)
+}
+const silverFace=new T.ShaderMaterial({uniforms:shared,vertexShader:vertex,fragmentShader:common+`
+void main(){
+ vec3 N=normalize(vN),V=normalize(cameraPosition-vP),R=reflect(-V,N);
+ float edge=pow(1.-abs(dot(N,V)),2.);
+ float gr=texture2D(grain,vec2(st.x*.16,st.y*3.5)).r;
+ float h=vP.y+.14*vP.x+R.y*.55+sin(time*.7)*.17;
+ float gloss=.35+.44*smoothstep(-.28,.36,h)+.33*band(h-.11,.18,.15);
+ gloss+=.62*band(h+.84,.14,.14)-.26*band(h+.24,.23,.21);
+ gloss+=.52*band(vP.x+vP.y*.48-2.5*sin(time*1.12-1.24),.31,.29);
+ vec3 tone=vec3(.83,.89,1.)*gloss*(.91+gr*.17);
+ vec3 side=vec3(.035,.07,.13)+vec3(.73,.84,1.)*pow(max(.01,abs(R.y)),4.);
+ tone=mix(side,tone,smoothstep(.7,.98,N.z));
+ tone+=edge*vec3(.35,.58,1.);
+ gl_FragColor=vec4(tone,1.);
+}`})
+function monogram(root){
+ const plates=group(root)
+ for(let points of [
+  [[53,3],[17,3],[5,14],[3,23],[9,29],[33,29],[28,35],[2,35],[0,45],[33,45],[45,34],[47,25],[41,19],[17,19],[23,13],[45,13]],
+  [[100,3],[65,3],[52,15],[47,36],[54,45],[88,45],[94,19],[72,19],[69,29],[81,29],[79,35],[60,35],[65,16],[69,13],[92,13]]
+ ]){
+  const outline=points.map(([x,y])=>[(x-50)*.046,(24-y)*.046])
+  extrusion(plates,outline,.24,silverFace,.037)
+  extrusion(plates,outline,.045,led,.019).position.z=-.235
+  extrusion(plates,outline,.16,graphite,.025).position.z=-.43
+ }
+ const stars=dust(root,710,2.15,0x77aeff,.013)
+ flare(root,0x145aff,4.4,.72,0,0,-.81)
+ return (t,p)=>{plates.rotation.set(.26+.12*sin(.7*t),-.25+.26*sin(t*.6)-p*.8,-.045);stars.rotation.z=t*.055}
+}
+function creator(root){
+ const logo=group(root)
+ for(let dir of [-1,1]){
+  let form=[[-.75,.97],[-2.07,.11],[-2.07,-.11],[-.75,-.97],[-.75,-.49],[-1.48,0],[-.75,.49]]
+  let outline=form.map(([x,y])=>[x*dir,y])
+  extrusion(logo,outline,.37,silverFace,.05)
+  extrusion(logo,outline,.09,led,.024).position.z=-.31
+ }
+ extrusion(logo,[[.24,1.51],[.69,1.51],[-.24,-1.51],[-.69,-1.51]],.48,silverFace,.05)
+ let ring=orbit(root,2.26,-.93,.36,0,led)
+ const stars=dust(root,1000,2.1)
+ flare(root,0x055aff,5.4,1.1,0,0,-1)
+ return (t,p)=>{logo.rotation.set(.24,.42*sin(t*.48)+p*.9,.07*sin(t));ring.rotation.z=t*.2;stars.rotation.y=.2*t}
+}
+function jarvis(root){
+ let plasmaPulse=nucleus(root,.69),shield=group(root)
+ const rings=[]
+ for(let i=0;i<6;i++){
+  let band=group(root),r=1+.238*i
+  for(let s of [-1,1])tube(band,r+s*.071,i%2?.007:.015,s==1?led:alloy,5.6,.7*i)
+  each(i%2?40:7,(a,j,da)=>{
+   arc(band,r,i%2?.056:.108,.15,a,da*(i%2?.53:.84),0,j%4?titanium:chrome,.009,.35)
+   if(i%2==0)arc(band,r,.035,.035,a+.03,da*.46,.079,j%3?led:white,.002,.35)
+  })
+  each(120,(a,j)=>radial(band,r+.093,0,a,j%8?.029:.09,.012,.01,j%4?alloy:led))
+  rings.push(batch(band))
+ }
+ let nodes=dust(shield,3200,.86,0x6bd9ff,.016)
+ mesh(shield,new T.IcosahedronGeometry(.96,2),basic(0x78caff,{transparent:true,opacity:.22,wireframe:true}))
+ flare(root,0x075aff,5.8,1.15,0,0,-1)
+ return (t,p)=>{
+  plasmaPulse(t);nodes.rotation.x=t*.6;shield.rotation.y=t*.36
+  rings.forEach((band,i)=>{
+   band.rotation.z=(i%2?1:-1)*(t*(.24+i*.054)+p)
+   band.rotation.x=(i<3?.58:.23)*sin(t*.77+i*1.5)+pulse*.6
+   band.rotation.y=.35*cos(t*.83+i*1.4)+pulse*sin(i)*1.3
+   band.position.z=(i-2.5)*.11+.15*cos(t*2+i)+pulse*(i-2.5)*.24
+  })
+ }
+}
+function ultron(root){
+ const cube=group(root),parts=[],red=0xff190a
+ const hot=basic(0xff4432)
+ for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++){
+  if(!i&&!j&&!k)continue
+  let part=group(cube)
+  box(part,0,0,0,.84,.84,.84,graphite,.068)
+  for(let dim=0;dim<3;dim++){
+   let side=group(part),sign=Math.sign([i,j,k][dim])
+   if(sign===0)continue
+   if(dim===0)side.rotation.y=sign*Math.PI/2
+   if(dim===1)side.rotation.x=-sign*Math.PI/2
+   if(dim===2&&sign<0)side.rotation.y=Math.PI
+   box(side,0,0,.39,.79,.79,.13,titanium,.04)
+   box(side,0,0,.424,.708,.708,.077,black,.02)
+   box(side,0,.206,.469,.58,.015,.008,hot)
+   for(let u=0;u<4;u++)box(side,.11+u*.058,-.193,.469,.019,.102,.01,u?alloy:led)
+   batch(side)
+  }
+  box(part,0,0,0,.86,.65,.65,hot,.02)
+  box(part,0,0,0,.65,.86,.65,hot,.02)
+  box(part,0,0,0,.65,.65,.86,hot,.02)
+  batch(part)
+  parts.push({part,i,j,k})
+ }
+ let sun=nucleus(root,.48,red)
+ flare(root,red,5,1.2,0,0,-1)
+ let sparks=dust(root,1200,2.22,0xff4938,.015)
+ return (t,p)=>{
+  cube.rotation.set(.38+.16*sin(t*.47),.63+t*.27+p,.16*sin(.53*t))
+  let open=Math.pow(.5+.5*sin(t*1.38),3)*.33+.36*pulse
+  for(let {part,i,j,k} of parts){
+   part.position.set(i,j,k).multiplyScalar(.932+open)
+   part.rotation.set(j*open*.49,k*open*.57,i*open*.45)
+  }
+  cube.scale.setScalar(.94-.26*open);sun(t);sparks.rotation.y=.13*t
+ }
+}
+function androidHand(parent){
+ let hand=group(parent),joints=[]
+ let palm=[[-.51,-1.32],[-.86,-.51],[-.71,.35],[.18,.53],[.72,.31],[.83,-.29],[.46,-1.32]]
+ extrusion(hand,palm,.31,graphite,.06)
+ extrusion(hand,palm.map(([x,y])=>[x*.91,y*.89]),.14,alloy,.032).position.z=.147
+ for(let i=-1;i<=1;i++){
+  box(hand,.04+i*.35,-.41,.245,.285,1.07,.09,titanium,.042).rotation.z=-i*.16
+  box(hand,.04+i*.35,-.41,.307,.026,.84,.026,led).rotation.z=-i*.16
+ }
+ box(hand,0,-1.52,-.03,1.02,.79,.48,graphite,.08)
+ for(let j=0;j<3;j++)box(hand,0,-1.38-j*.19,.03,1.28,.12,.56,j===1?led:chrome,.052)
+ let coords=[[-.74,-.5,1.0,[.61,.45,.37]],[-.61,.345,.19,[.63,.48,.38]],[-.16,.443,.04,[.71,.55,.41]],[.275,.38,-.11,[.66,.45,.38]],[.68,.26,-.27,[.5,.36,.31]]]
+ coords.forEach(([x,y,angle,lengths],i)=>{
+  let finger=group(hand);finger.position.set(x,y,.055);finger.rotation.z=angle
+  let parent=finger
+  lengths.forEach((l,j)=>{
+   let joint=group(parent);joints.push({joint,i,j})
+   mesh(joint,new T.SphereGeometry(.142,16,12),graphite)
+   box(joint,0,l/2,0,.275-j*.023,l-.07,.248,alloy,.065)
+   box(joint,0,l/2,.11,.091,l*.53,.047,black,.02)
+   mesh(joint,new T.SphereGeometry(.047,12,8),led,0,0,.158)
+   flare(joint,0x24daff,.39,.86,0,0,.18)
+   parent=group(joint);parent.position.y=l
+  })
+  mesh(parent,new T.SphereGeometry(.095,14,10),white)
+  flare(parent,0x20ddff,.7,1.32,0,0,.11)
+  if(i===1){
+   tube(parent,.23,.011,led);tube(parent,.31,.004,white)
+  }
+ })
+ return {hand,move(t,close){
+  for(let {joint,i,j} of joints){
+   joint.rotation.x=.045*(1+sin(t*2.6+i))+(j===0?.68:1.14)*close*(i===1?.12:i===0?.51:1)
+  }
+ }}
+}
+function game(root){
+ let {hand,move}=androidHand(root);hand.position.y=-.15
+ let grid=new T.GridHelper(4.65,22,0x298899,0x0b6988)
+ grid.position.y=-1.94;grid.scale.set(.82,1,.76);root.add(grid)
+ let targets=group(root)
+ each(6,(a,i)=>{
+  let gem=mesh(targets,new T.OctahedronGeometry(.156),i%3?led:chrome,cos(a)*2.12,sin(a)*1.8,.13)
+  gem.rotation.z=.5;mesh(targets,new T.OctahedronGeometry(.24),basic(0x86ffff,{wireframe:true}),gem.position.x,gem.position.y,.13)
+ })
+ flare(root,0x00bcd5,4.7,.86,0,0,-.9)
+ return (t,p)=>{
+  hand.rotation.set(-.1,-.23+.26*sin(.8*t)+p,-.13+.11*cos(t))
+  targets.rotation.z=t*.25+p
+  move(t,clamp(.47+.49*sin(t*1.7)+pulse))
+ }
+}
+function laptop(root){
+ let base=group(root),lid=group(base)
+ box(base,0,-1,-.06,4.1,.135,2.33,alloy,.063)
+ box(base,0,-.94,-.295,3.74,.044,1.47,black,.025)
+ let kb=group(base)
+ for(let i=0;i<6;i++)for(let j=0;j<15;j++){
+  if(i===5&&j>3&&j<11)continue
+  box(kb,(j-7)*.24,-.898,-.85+i*.222,.213,.055,.185,graphite)
+ }
+ box(kb,0,-.898,.26,1.59,.062,.185,graphite)
+ box(kb,0,-.93,.731,1.39,.013,.546,titanium)
+ batch(kb)
+ lid.position.set(0,-.96,-1.08)
+ box(lid,0,1.32,0,4.04,2.61,.11,alloy,.053)
+ box(lid,0,1.32,.057,4.01,2.565,.045,black,.024)
+ let map=texture(960,570,(c,w,h)=>{
+  let g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,'#000615');g.addColorStop(1,'#1352c6');c.fillStyle=g;c.fillRect(0,0,w,h)
+  for(let i=0;i<84;i++){
+   c.strokeStyle='rgba(122,216,255,.33)';c.beginPath();c.moveTo(0,155+3*i);c.bezierCurveTo(369,600,670,-i*2,960,210+3*i);c.stroke()
+  }
+  c.fillStyle='#fff';c.font='24px Mono';c.fillText('SG   /   Spatial desktop',35,47)
+  for(let j=0;j<7;j++){c.fillStyle=j===2?'#fff':'#7faaff';c.fillRect(303+j*52,503,34,34)}
+ })
+ mesh(lid,new T.PlaneGeometry(3.858,2.342),basic(0xffffff,{map}),0,1.31,.085)
+ const cursor=group(lid)
+ tube(cursor,.13,.009,white);tube(cursor,.2,.01,led)
+ flare(cursor,0x73d9ff,.58,1.25)
+ const {hand,move}=androidHand(root);hand.scale.setScalar(.37)
+ flare(root,0x135fff,5,1.26,0,0,-1.9)
+ return (t,p)=>{
+  base.rotation.set(.27,-.23+.08*sin(t)+p*.53,.03)
+  lid.rotation.x=-.21-.6*pulse
+  let x=.9*sin(t*1.35),y=.47*cos(t*1.8)
+  cursor.position.set(x,1.34+y,.14)
+  hand.position.set(x+.45,-.53+y*.64,1.05);hand.rotation.set(-.34,-.18,.19)
+  move(t,.69+.25*sin(t*2.8))
+ }
+}
+// Artwork drawn locally for the exhibition. These are concept studies.
+const studies=[]
+function concept(n){
+ if(studies[n])return studies[n]
+ const draw=(c,w,h,t=0)=>{
+  let currentSeed=seed;seed=32
+  c.save()
+  const paint=(s,x,y,size,color,font='Manrope',weight=500)=>{
+   c.font=weight+' '+size+'px '+font;c.fillStyle=color;c.fillText(s,x,y)
+  }
+  const disk=(x,y,r,color)=>{c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle=color;c.fill()}
+  const line=(x,y,u,v,color)=>{c.strokeStyle=color;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+  const ink=['#f4f0de','#143d34','#132438','#f5fbf4'][n]
+  c.fillStyle=['#132b25','#faf8ef','#e4ebf4','#0c0e0d'][n];c.fillRect(0,0,w,h)
+  if(n===0){
+   disk(862,318+38*sin(.5*t),197,'#d9d2a5')
+   for(let j=0;j<7;j++){
+    c.fillStyle=['#9fa988','#89a17c','#617869','#38584a','#28493f','#153c34','#0d271f'][j];c.beginPath();c.moveTo(0,h)
+    for(let x=0;x<w+10;x+=3)c.lineTo(x,420+54*j+88*sin(x/184+j*.7+.062*sin(t*.43+j*.34))+34*sin(x/72+.24*j)+26*rand())
+    c.lineTo(w,h);c.fill()
+   }
+   paint('Mori',70,371,191,ink,'Georgia')
+   paint('A return to nature',82,441,32,ink,'Georgia')
+  }else if(n===1){
+   disk(982,415,286,'#e1ead7')
+   for(let k=0;k<17;k++){
+    c.save();c.translate(969,395);c.rotate(TAU*k/17+.21*t)
+    c.beginPath();c.ellipse(0,145,42+7*sin(.84*t),141,0,0,TAU)
+    c.fillStyle='rgba(72,116,77,.33)';c.fill();c.strokeStyle='#476a45';c.stroke();c.restore()
+   }
+   disk(969,395,60,'#f9f1cc')
+   paint('Garg',78,320,132,ink,'Georgia');paint('Homeopathy',78,445,110,ink,'Georgia');paint('Clinic',78,564,110,ink,'Georgia')
+  }else if(n===2){
+   for(let i=0;i<115;i++){
+    c.strokeStyle='rgba(52,93,163,.66)';c.lineWidth=1.75;c.beginPath()
+    c.ellipse(1030,440,90+i*2.15,326-i*.8,i*.023+.29*sin(t*.8),0,TAU);c.stroke()
+   }
+   disk(1020,448,71,'#183462')
+   c.fillStyle='#fff';c.fillRect(983,442,74,12);c.fillRect(1014,411,12,74)
+   paint('Dr Rajat',76,380,147,ink,'Space',600);paint('Garg',76,529,147,ink,'Space',600)
+  }else{
+   for(let i=-15;i<=15;i++)for(let j=-10;j<=10;j++){
+    const x=i*43+945+28*cos(j*.2+t), y=j*43+418+96*sin(i*.38+t*.8)
+    disk(x,y,clamp(1-(i*i+j*j)*.004)*18,'hsl(80,88%,'+(46+j*2)+'%)')
+   }
+   c.fillStyle='#0c0e0d';c.fillRect(0,0,590,800)
+   paint('ALA',70,373,140,ink,'Unbounded',700);paint('MATRIX',70,502,105,ink,'Unbounded',700)
+  }
+  paint(['MORI','GARG   /   HC','DRG','A + M'][n],79,77,29,ink,'Space',650)
+  paint('01     Index                     02     About                      03     Contact',676,73,19,ink)
+  line(78,115,1205,115,ink);paint('0'+(n+1)+'    /    04',79,745,21,ink,'Mono');paint('SCROLL   ↓',1074,745,20,ink,'Mono')
+  c.restore();seed=currentSeed
+ }
+ const map=texture(1280,800,draw)
+ map.generateMipmaps=false;map.minFilter=T.LinearFilter
+ map.animate=t=>{draw(map.image.getContext('2d'),1280,800,t);map.needsUpdate=true}
+ studies[n]=map;return map
+}
+function gallery(root){
+ const stand=group(root)
+ box(stand,0,0,0,4.54,2.89,.15,chrome,.074)
+ box(stand,0,0,.065,4.5,2.85,.07,black,.032)
+ const panel=mesh(stand,new T.PlaneGeometry(4.36,2.725),basic(0xffffff,{map:concept(siteIndex)}),0,0,.107)
+ const back=group(stand)
+ for(let i=1;i<=2;i++)box(back,.16*i,.15*i,-.2*i,4.52,2.84,.03,titanium,.012)
+ flare(root,0x527aff,6,1.5,0,0,-1)
+ return (t,p)=>{
+  const v=Math.max(0,webTween)
+  panel.material.map=concept(siteIndex)
+  stand.rotation.set(.05*cos(.8*t),-.32+.08*sin(.43*t)+p*.49-v*1.2,-.036)
+  stand.position.z=.52*sin(hovered*.75)-.8*v
+  back.rotation.z=.058*sin(t*.8)
+ }
+}
+function skillsModel(root){
+ const sphere=group(root),nodes=[],belt=group(root)
+ mesh(sphere,new T.IcosahedronGeometry(1.28,3),basic(0x539aff,{wireframe:true,transparent:true,opacity:.24}))
+ let points=dust(sphere,3800,1.1,0x66beff,.018),sun=nucleus(root,.58)
+ orbit(sphere,1.45,.7,.45,0,chrome,2)
+ tube(belt,1.94,.006,titanium)
+ each(8,(a,i)=>{
+  let node=group(belt)
+  let orb=mesh(node,new T.SphereGeometry(.224,22,14),graphite)
+  let label=texture(128,128,(c,w,h)=>{c.fillStyle='#fff';c.font='bold 53px Mono';c.textAlign='center';c.fillText(('0'+(i+1)),64,83)})
+  mesh(node,new T.PlaneGeometry(.47,.47),basic(0xffffff,{map:label,transparent:true}),0,0,.225)
+  tube(node,.227,.018,led);flare(node,0x1366ff,1.26,.84)
+  nodes.push({node,orb,a});orb.userData.id=i
+ })
+ skillTargets=nodes.map(n=>n.orb)
+ return (t,p)=>{
+  sun(t);sphere.rotation.set(.3,t*.18,p);points.rotation.y=t*.18
+  nodes.forEach(({node,orb,a},i)=>{
+   let phi=a+t*.07
+   node.position.set(cos(phi)*1.94,sin(phi)*1.94,.41*cos(phi*2))
+   node.scale.setScalar(skillIndex===i?1.44:1);orb.material=skillIndex===i?basicSkill:graphite
+  })
+ }
+}
+const basicSkill=basic(0x1454fc)
+function journeyModel(root){
+ let corridor=group(root),gates=[]
+ for(let i=0;i<9;i++){
+  let gate=group(corridor)
+  each(8,(a,k,step)=>{
+   arc(gate,2.31,.19,.28,a,step*.95,0,k%2?graphite:titanium)
+   arc(gate,2.185,.034,.063,a,step*.78,.1,k%3?led:white)
+   radial(gate,2.25,.18,a,.3,.043,.08,chrome)
+  });gates.push(batch(gate))
+ }
+ let light=flare(root,0x005aff,16,1.1,0,0,-8)
+ flare(root,0x99dfff,3,1.26,0,0,-7)
+ return (t,p)=>{
+  gates.forEach((g,i)=>{
+   let offset=((i+9-journeyPos-t*.09)%9)
+   g.position.z=3-3.3*offset
+   g.rotation.z=.22*t+offset*.38;g.position.x=.6*sin(offset*.66+t*.4);g.position.y=.55*cos(offset*.61+t*.35)
+   g.scale.setScalar(Math.min(1,offset*.77))
+  })
+  corridor.rotation.z=p*.28;light.material.opacity=1+.17*sin(3*t)
+ }
+}
+function assistantModel(root){
+ const sun=nucleus(root,.96)
+ let shell=group(root)
+ mesh(shell,new T.IcosahedronGeometry(1.34,3),basic(0x77cfff,{wireframe:true,transparent:true,opacity:.22}))
+ const waves=[]
+ each(25,(a,i)=>{
+  let theta=(i/24-.5)*2.76
+  waves.push(tube(shell,1.65*cos(theta),.006,i%4?led:white,TAU,0,sin(theta)*1.65))
+ })
+ const stars=dust(root,1200,1.96)
+ flare(root,0x1566ff,5,1,0,0,-.65)
+ return (t,p)=>{
+  sun(t);shell.rotation.set(.94+t*.14,.51+t*.21,p)
+  stars.rotation.y=-.25*t
+  waves.forEach((l,i)=>l.scale.setScalar(1+(.038+talk*.21)*sin(i*.65+t*(talk?6:2))))
+ }
+}
+const builders=[buildCore,creator,jarvis,ultron,game,laptop,gallery,skillsModel,journeyModel,assistantModel,monogram]
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]
+const sections=$$('main section'),dockList=$$('section .dock'),stage=$('#stage'),hud=$('#hud'),canvas=$('#webgl'),space=$('#space')
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+const two=n=>String(n).padStart(2,'0')
+let active=-1,position=0,siteIndex=0,skillIndex=0,skillTargets=[],storyIndex=0,journeyPos=0,webTween=0
+let pulse=0,talk=0,hovered=0,hoverTarget=0,boosted=false,spectrum=0,dirty=true
+let intro=!location.hash&&!reduce.matches,introTime=0,transition=0,queued=false
+let pointer={x:0,y:0},angle={x:0,y:0},drag=null,dragAngle=0,dragGoal=0,lastMove=0
+let lastArtTime=0,filmSync=0
+let currentFilm='',scrollOffset=0,scrollStamp=0
+const skip=$('#skip')
+const stateNames=['home','about','jarvis','jarvis','jarvis','jarvis','websites','skills','journey','ask','end']
+const steps=[
+ ['Discovery','How does<br>it work?','I started by exploring the technology around me. Using an app made me curious about what happened behind the screen.'],
+ ['Building websites','My first<br>websites','The web gave me a place to turn ideas into something people could use. Layout, color and motion became part of the way I code.'],
+ ['AI assistants','Talking to<br>computers','With JARVIS and ULTRON, I began exploring how a computer could understand an instruction and help with a task.'],
+ ['Gesture control','Beyond the<br>keyboard','Gesture Game and Gesture Desktop brought that curiosity into physical space. Now a movement of my hand can change what happens on screen.']
+]
+const skills=[
+ ['Artificial Intelligence','I explore how an assistant can interpret a request and decide what to do next.'],
+ ['Web Development','I build websites that adapt to different screens, from the first layout to the final interaction.'],
+ ['Creative Coding','I use code to make motion, games and playful interactive experiments.'],
+ ['UI/UX Design','I think about what people see first, which controls they can find and how each action feels.'],
+ ['Computer Vision','I explore how cameras and software can locate hands and track their movement.'],
+ ['Gesture Recognition','I connect changes in hand position to actions in a game or on a desktop.'],
+ ['Automation','I experiment with turning a sequence of everyday computer tasks into one command.'],
+ ['AI-Assisted Development','I use AI tools to explore ideas, understand code and work through bugs.']
+]
+const studyNames=Object.keys(PROFILE.websites)
+const projectNotes=[
+ ['JARVIS','How could I control my computer by telling it what I want to do? JARVIS connects a command to an action on my computer.',['Take a request from the user','Identify the computer action the request describes','Run the matching command'],'Pulse the rings'],
+ ['ULTRON','I built ULTRON to explore everyday productivity. The interesting part is deciding which steps a digital assistant can handle together.',['Understand a task request','Group related actions into a workflow','Automate repetitive computer interactions'],'Separate the modules'],
+ ['Gesture Game','The challenge is making movement feel like a natural game controller. The 3D hand illustrates how changes in finger position become game input.',['Find the hand in a camera frame','Track fingertips as the hand moves','Translate a recognized gesture into a game action'],'Move the hand'],
+ ['Gesture Desktop','I wanted to try using my laptop without reaching for the mouse. The animated model shows a hand guiding an on-screen pointer.',['Locate the hand relative to the camera','Map movement to screen coordinates','Use distinct gestures to trigger desktop actions'],'Animate the laptop']
+]
+function option(parent,title,fn,i){
+ const btn=document.createElement('button');btn.textContent=title
+ btn.dataset.num=two(i+1);btn.onclick=()=>{chime(440);fn(i)}
+ $(parent).append(btn);return btn
+}
+function selected(parent,id){
+ $$(parent+' button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===id)))
+}
+function animateIn(el){
+ if(!reduce.matches)el.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:440,easing:'ease-out'})
+}
+function chooseSkill(i){
+ skillIndex=i;selected('#skillList',i)
+ $('#selectedSkill h3').textContent=skills[i][0];$('#selectedSkill p').textContent=skills[i][1]
+ animateIn($('#selectedSkill'));dirty=true
+}
+skills.forEach(([name],i)=>option('#skillList',name,chooseSkill,i))
+chooseSkill(0)
+function chooseStudy(i){
+ siteIndex=(i+4)%4
+ selected('#webList',siteIndex)
+ $('#websites').classList.toggle('longTitle',siteIndex===1)
+ const name=studyNames[siteIndex],url=PROFILE.websites[name]
+ $('#webtitle').textContent=name;$('#webcount').textContent=two(siteIndex+1)+' of 04'
+ $('#visit').hidden=!/^https:\/\//i.test(url);if(!$('#visit').hidden)$('#visit').href=url
+ $('#zoom h3').textContent=name
+ if($('#zoom').open)$('#screen').replaceChildren(concept(siteIndex).image)
+ webTween=reduce.matches?0:1;animateIn($('#webtitle'));dirty=true
+}
+studyNames.forEach((name,i)=>{
+ let btn=option('#webList',name,chooseStudy,i)
+ btn.insertAdjacentHTML('beforeend','<svg aria-hidden="true"><use href="#upRight"/></svg>')
+})
+chooseStudy(0)
+const zoom=$('#zoom')
+$('#fullPreview').onclick=()=>{zoom.showModal();$('#screen').replaceChildren(concept(siteIndex).image)}
+$('#zoom .next').onclick=()=>chooseStudy(siteIndex+1)
+$('#zoom .previous').onclick=()=>chooseStudy(siteIndex-1)
+for(let [title,url] of Object.entries(PROFILE.contact)){
+ if(!url)continue
+ const a=document.createElement('a');a.textContent=title
+ if(title==='Email')a.href='mailto:'+url
+ else if(/^https:\/\//i.test(url)){a.href=url;a.target='_blank';a.rel='noopener'}
+ else continue
+ $('#contact').append(a)
+}
+const jd=$('#journey'),wrapper=document.createElement('div')
+wrapper.id='track';jd.before(wrapper);wrapper.append(jd)
+for(let i=1;i<4;i++){let point=document.createElement('div');point.className='stop';point.style.top=i*25+'%';wrapper.append(point)}
+let storyTarget=0
+function showStep(i){
+ storyIndex=i;selected('#steps',i);$('#story h2').innerHTML=steps[i][1];$('#story .lead').textContent=steps[i][2]
+ animateIn($('#story'))
+}
+steps.forEach(([name],i)=>option('#steps',name,()=>go(8,i),i))
+showStep(0)
+const details=$('#details'),demoFilm=$('#demoFilm')
+details.addEventListener('close',()=>demoFilm.pause())
+$('#playDemo').onclick=()=>{
+ if(demoFilm.paused)demoFilm.play().catch(()=>{});else demoFilm.pause()
+}
+demoFilm.onplaying=()=>$('#playDemo').textContent='Pause'
+demoFilm.onpause=()=>$('#playDemo').textContent='Play'
+demoFilm.onerror=()=>$('#playDemo').hidden=true
+$$('.info').forEach((b,i)=>b.onclick=()=>{
+ const [title,desc,features,action]=projectNotes[i]
+ $('#details .eyebrow').textContent='Project '+two(i+1)
+ $('#details h2').textContent=title;$('#details .lead').textContent=desc
+ $('#details ul').replaceChildren(...features.map(s=>{let li=document.createElement('li');li.textContent=s;return li}))
+ $('#interact').textContent=renderer?action:'Return to project';details.showModal();details.scrollTop=0;chime(310)
+ demoFilm.poster='assets/demo-'+i+'.webp';demoFilm.src='assets/demo-'+i+'.mp4'
+ demoFilm.muted=true;$('#playDemo').textContent='Play';$('#playDemo').hidden=false
+ if(!reduce.matches)demoFilm.play().catch(()=>{})
+})
+function activate(){
+ pulse=1;dirty=true;chime(440)
+ if(!renderer||reduce.matches){
+  setTimeout(()=>{pulse=0;dirty=true},900)
+ }
+}
+$('#interact').onclick=()=>{details.close();activate()}
+$$('.dismiss').forEach(b=>b.onclick=()=>b.closest('dialog').close())
+for(let d of [zoom,details])d.onclick=e=>{
+ const r=d.getBoundingClientRect()
+ if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close()
+}
+// Offline portfolio assistant. The response library only uses information in this portfolio.
+const prompts=['Who is Smridh Garg?','What is JARVIS?','What is ULTRON?','Which websites has he built?','How does gesture control work?','What are his interests?']
+const answers=[
+ [/\b(jarvis|ultron)\b.*\b(jarvis|ultron)\b|compare|difference/,'JARVIS focuses on giving a computer intelligent commands. ULTRON explores combining tasks and automating everyday work.'],
+ [/jarvis|j\.a\.r/i,'JARVIS is Smridh’s personal AI assistant. It interprets commands and connects them to actions on his computer.'],
+ [/ultron/,'ULTRON is Smridh’s AI assistant for exploring automation, digital interaction and everyday productivity.'],
+ [/mori|clinic|homeopath|rajat|matrix|sites?|web\b|webpages?/,'Smridh has built Mori, Garg Homeopathy Clinic, Dr Rajat Garg and Ala Matrix. The gallery here shows illustrated concepts for those four websites.'],
+ [/gesture game|gaming|game\b/,'Gesture Game uses physical hand movements as game controls. A camera tracks the hand, and the game responds to recognized gestures.'],
+ [/desktop|laptop|mouse/,'Gesture Desktop maps movements of a hand to controls on a laptop, so the user can move a pointer or trigger actions with a gesture.'],
+ [/gesture|finger|hand|vision|tracking/,'A camera follows key points on the hand, like the fingertips. Software looks at how those points move and maps the pattern to an action. Smridh explores this in Gesture Game and Gesture Desktop.'],
+ [/interests?|skills?|hobbies|passion|learn|love/,'Smridh’s interests include AI, computer vision, creative coding, web development, interface design and automation. He likes exploring new ways for people to interact with computers.'],
+ [/projects?|work|built|made|portfolio|creat/,'Smridh built two AI assistants, JARVIS and ULTRON, and two gesture projects, Gesture Game and Gesture Desktop. He also builds websites.'],
+ [/grade|education|school|class|how old|student/,'Smridh is a seventh-grade student who builds AI assistants, websites and gesture-controlled applications.'],
+ [/contact|social|mail|reach/,$('#contact').children.length?'You can find Smridh’s public contact links in the final scene.':'Smridh hasn’t listed public contact details here.'],
+ [/journey|start|inspir|why/,'Curiosity led Smridh from exploring technology to building websites, then to AI assistants and computer control using hand movements.'],
+ [/\b(you|assistant|bot)\b/,'I’m a preprogrammed guide to Smridh’s portfolio. I match questions to answers stored on this page and work offline.'],
+ [/smridh|garg|who|hi\b|hello|hey\b|intro|about him/,'Smridh Garg is a seventh-grade developer and AI builder. He creates websites, interactive games and assistants that explore new ways of controlling computers.'],
+ [/thank/,'You’re welcome! I can also tell you about Smridh’s websites or gesture projects.']
+]
+const chat=$('#chat'),input=$('#question input')
+let answerTimer
+function ask(text){
+ if(!text.trim())return
+ input.value=''
+ const add=(msg,cls)=>{let b=document.createElement('div');b.className=cls;b.textContent=msg;chat.append(b);chat.scrollTop=chat.scrollHeight;return b}
+ add(text,'sent');const reply=add('…','reply')
+ const result=answers.find(([match])=>match.test(text.toLowerCase()))?.[1]||'I only know the information in this portfolio. Try asking about JARVIS, ULTRON, gesture control or Smridh’s websites.'
+ talk=1;dirty=true;chime(550)
+ clearTimeout(answerTimer)
+ setTimeout(()=>{reply.textContent=result;chat.scrollTop=chat.scrollHeight;chime(740)},reduce.matches?0:440)
+ answerTimer=setTimeout(()=>{talk=0;dirty=true},1600)
+}
+$('#question').onsubmit=e=>{e.preventDefault();ask(input.value)}
+prompts.forEach((text,i)=>option('#suggestions',text,()=>ask(text),i))
+// Ambient score is synthesized after explicit opt-in.
+let ac,volume,sound=false
+function chime(hz){
+ if(!sound)return
+ const osc=ac.createOscillator(),gain=ac.createGain(),t=ac.currentTime
+ osc.frequency.value=hz;gain.gain.setValueAtTime(.00001,t);gain.gain.exponentialRampToValueAtTime(.062,t+.025);gain.gain.exponentialRampToValueAtTime(.00001,t+.8)
+ osc.connect(gain).connect(volume);osc.start();osc.stop(t+.82)
+}
+$('#sound').onclick=()=>{
+ if(!ac){
+  ac=new AudioContext();volume=ac.createGain();volume.gain.value=0;volume.connect(ac.destination)
+  ;[55,82.41,110,110.28,164.81,220.36,329.63].forEach((freq,i)=>{
+   let note=ac.createOscillator(),level=ac.createGain(),lfo=ac.createOscillator(),mod=ac.createGain()
+   note.frequency.value=freq;level.gain.value=.055/(1+i*.45)
+   lfo.frequency.value=.03+i*.026;mod.gain.value=level.gain.value*.87
+   lfo.connect(mod).connect(level.gain);note.connect(level).connect(volume);lfo.start();note.start()
+  })
+ }
+ ac.resume();sound=!sound;volume.gain.setTargetAtTime(sound?.65:0,ac.currentTime,.15)
+ $('#sound').setAttribute('aria-pressed',sound);$('#sound').title='Turn sound '+(sound?'off':'on');chime(660)
+}
+function syncFlight(){
+ const film=$('#transit')
+ if(active!==8||reduce.matches||!Number.isFinite(film.duration))return
+ // Pause free flight while the scroll position drives the travel sequence.
+ film.pause()
+ let desired=Math.min(film.duration-.06,storyTarget*film.duration/3)
+ if(Math.abs(film.currentTime-desired)>.055&&(!film.seeking||Math.abs(desired-film.currentTime)>.4))film.currentTime=desired
+ clearTimeout(filmSync)
+ filmSync=setTimeout(()=>{
+  if(active===8&&!reduce.matches){
+   if(Math.abs(film.currentTime-desired)>.055)film.currentTime=desired
+   film.play().catch(()=>{})
+  }
+ },210)
+}
+function setFilm(id){
+ const name=sections[id].dataset.film||'horizon'
+ space.className=id===3?'red':id===4?'aqua':''
+ if(name===currentFilm)return
+ currentFilm=name
+ for(const video of $$('#space video')){
+  const show=video.id===name
+  video.classList.toggle('current',show)
+  if(!show){video.pause();continue}
+  video.style.backgroundImage='url(assets/'+name+'.webp)'
+  if(reduce.matches||navigator.connection?.saveData){video.pause();continue}
+  if(!video.hasAttribute('src'))video.src=video.dataset.src
+  video.muted=true;video.play().catch(()=>{})
+ }
+}
+function toggleMenu(open){
+ document.body.classList.toggle('menuOpen',open)
+ $('#menu').setAttribute('aria-expanded',open)
+}
+$('#menu').onclick=()=>toggleMenu(!document.body.classList.contains('menuOpen'))
+function go(i,step=0){
+ toggleMenu(false);finishIntro()
+ i=(i+sections.length)%sections.length
+ const y=i===8?wrapper.offsetTop+step*(wrapper.offsetHeight/4):sections[i].offsetTop
+ window.scrollTo({top:y,behavior:reduce.matches?'instant':'smooth'})
+}
+$$('a[href^="#"]').forEach(a=>a.onclick=e=>{
+ e.preventDefault();let id=a.getAttribute('href')
+ if(location.hash!==id)history.pushState(null,'',id)
+ go(sections.indexOf($(id)))
+})
+function nextScene(dir){
+ if(active===8&&storyIndex+dir>=0&&storyIndex+dir<=3)go(8,storyIndex+dir)
+ else go(active+dir,dir<0&&active===9?3:0)
+}
+$('#advance').onclick=$('footer .next').onclick=()=>nextScene(1)
+$('footer .previous').onclick=()=>nextScene(-1)
+// A mouse-wheel notch advances a chapter. Let longer content and touch scroll natively.
+let wheelSum=0,lastWheel=0,wheelUntil=0
+window.addEventListener('wheel',e=>{
+ if(intro||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented||!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY)||hud.open||zoom.open||details.open||document.body.classList.contains('menuOpen'))return
+ let dir=Math.sign(e.deltaY)
+ if(e.target.closest('#chat')&&chat.scrollHeight>chat.clientHeight){
+  if(dir<0?chat.scrollTop>1:chat.scrollTop+chat.clientHeight<chat.scrollHeight-1)return
+ }
+ const r=sections[active].getBoundingClientRect()
+ if(r.height>innerHeight+2&&(dir<0?r.top<-1:r.bottom>innerHeight+1))return
+ let now=performance.now()
+ e.preventDefault()
+ if(now-lastWheel>170||wheelSum*dir<0)wheelSum=0
+ lastWheel=now
+ wheelSum+=e.deltaY*(e.deltaMode?32:1)
+ if(now<wheelUntil||Math.abs(wheelSum)<34)return
+ wheelSum=0;wheelUntil=now+(reduce.matches?280:740)
+ if(active===0&&dir<0||active===10&&dir>0)return
+ nextScene(dir)
+},{passive:false})
+function activateScene(i){
+ active=i;dragGoal=dragAngle=0;hovered=hoverTarget=0;pulse=0
+ setFilm(i)
+ $$('nav a').forEach(a=>{
+  const on=a.hash==='#'+stateNames[i]
+  a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')
+ })
+ $('#number').textContent=two(i+1)
+ $('.progress b').style.width=(i+1)/11*100+'%'
+ $('#hint').textContent=i===10?'Back to top':i===0?'Scroll to explore':'Scroll to continue'
+ if(!intro)chime(220+i*24)
+ dirty=true
+}
+function measure(){
+ queued=false
+ const y=scrollY,mid=y+innerHeight/2
+ let current=0
+ for(let i=0;i<sections.length;i++){
+  if(mid>=(i===8?wrapper:sections[i]).offsetTop)current=i
+ }
+ if(current!==active)activateScene(current)
+ if(current===8){
+  storyTarget=clamp((y-wrapper.offsetTop)/(wrapper.offsetHeight/4),0,3)
+  if(Math.round(storyTarget)!==storyIndex)showStep(Math.round(storyTarget))
+  syncFlight()
+ }
+ let box=sections[active].getBoundingClientRect()
+ scrollOffset=box.top>0?-box.top:box.bottom<innerHeight?innerHeight-box.bottom:0
+ position=clamp(scrollOffset/innerHeight,-.5,.5)
+ let inside=1-Math.min(1,Math.abs(position)*2)
+ let opacity=reduce.matches?1:Math.min(1,inside*1.6)
+ if(!intro&&!hud.open){
+  let el=dockList[active],r=el.getBoundingClientRect()
+  place(r.left,r.top,r.width,opacity)
+ }
+ if(!reduce.matches){
+  sections.forEach((sec,i)=>{
+   const el=sec.querySelector('.copy')
+   el.style.opacity=i===active?opacity:0
+   el.style.transform=i===active?'translateY('+position*30+'px)':''
+  })
+ }
+ dirty=true
+}
+function place(left,top,w,opacity=1){
+ stage.style.width=w+'px';stage.style.transform='translate3d('+left+'px,'+top+'px,0)';stage.style.opacity=opacity
+}
+function queueMeasure(){if(!queued){requestAnimationFrame(measure);queued=true}}
+window.addEventListener('scroll',()=>{scrollStamp=performance.now();queueMeasure()},{passive:true})
+window.addEventListener('resize',queueMeasure)
+const layoutObserver=new ResizeObserver(queueMeasure)
+layoutObserver.observe($('main'));sections.forEach(s=>layoutObserver.observe(s.querySelector('.copy')))
+// Dedicated command overlay. No external data sources or device permissions.
+const pad=document.createElement('div');pad.className='dock';$('#holo').append(pad)
+let hudTimer,clock,hotkeys=''
+function frameHUD(){
+ const b=pad.getBoundingClientRect();place(b.left,b.top,b.width)
+ $('#display').textContent=innerWidth+' × '+innerHeight
+}
+function terminal(s){$('#terminal').textContent=s}
+function bootHud(){
+ if(hud.open)return
+ finishIntro();toggleMenu(false)
+ if(details.open)details.close()
+ if(zoom.open)zoom.close()
+ hud.showModal();$('#holo').append(stage);dirty=true;dragGoal=0
+ frameHUD()
+ const tick=()=>$('#localtime').textContent=new Date().toLocaleTimeString()
+ tick();clock=setInterval(tick,1000)
+ $('#gpu').textContent=renderer?'WebGL 2':'Still mode'
+ terminal('Initializing JARVIS…');chime(330)
+ hudTimer=setTimeout(()=>{terminal('Command interface online');chime(620)},850)
+}
+hud.addEventListener('close',()=>{
+ clearInterval(clock);clearTimeout(hudTimer);space.after(stage);boosted=false;spectrum=0;$('#pulseBtn').setAttribute('aria-pressed','false');measure();chime(220)
+})
+$('#exit').onclick=()=>hud.close()
+$('#scanBtn').onclick=()=>{
+ clearTimeout(hudTimer);let start=performance.now(),frames=frameCount;terminal('Sampling graphics performance…');activate()
+ if(!reduce.matches)$('#hud .scan').animate([{transform:'translateY(-100%)'},{transform:'translateY(420%)'}],{duration:1550})
+ hudTimer=setTimeout(()=>{
+  let rate=Math.round((frameCount-frames)*1000/(performance.now()-start))
+  terminal('Scan complete  /  '+(renderer&&!reduce.matches?rate+' FPS':'Static rendering')+'  /  '+sections.length+' scenes');chime(880)
+ },1650)
+}
+$('#pulseBtn').onclick=e=>{boosted=!boosted;e.currentTarget.setAttribute('aria-pressed',boosted);terminal('Core boost '+(boosted?'enabled':'disabled'));activate()}
+$('#colorBtn').onclick=()=>{spectrum=(spectrum+1)%3;terminal(['Blue','Amber','Ice'][spectrum]+' spectrum selected');activate()}
+window.addEventListener('keydown',e=>{
+ if(e.target.matches('input,textarea,[contenteditable]')||e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.key==='Escape'){toggleMenu(false);if(intro)finishIntro()}
+ if(e.key.length===1){
+  hotkeys=(hotkeys+e.key).slice(-6).toLowerCase()
+  if(hotkeys==='jarvis'){hotkeys='';bootHud();return}
+ }
+ const dir=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0
+ if(!dir)return
+ if(zoom.open){chooseStudy(siteIndex+dir);return}
+ if(!hud.open&&!details.open&&!document.body.classList.contains('menuOpen')){e.preventDefault();nextScene(dir)}
+})
+window.addEventListener('pointermove',e=>{
+ if(e.pointerType==='touch'&&!drag)return
+ pointer.x=e.clientX/innerWidth-.5;pointer.y=e.clientY/innerHeight-.5
+ if(drag){dragGoal=drag.angle+(e.clientX-drag.x)*.008;drag.distance=Math.max(drag.distance,Math.hypot(e.clientX-drag.x,e.clientY-drag.y))}
+ lastMove=performance.now()
+})
+for(const el of [...dockList,pad]){
+ el.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,angle:dragGoal,distance:0};el.setPointerCapture(e.pointerId)}
+ el.onpointercancel=()=>drag=null
+ el.onpointerup=e=>{
+  if(drag&&drag.distance<8){
+   if(active===7&&!hud.open&&renderer){
+    const r=canvas.getBoundingClientRect(),ray=new T.Raycaster()
+    ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),camera)
+    const hit=ray.intersectObjects(skillTargets,false)[0]
+    if(hit)chooseSkill(hit.object.userData.id)
+    else chooseSkill((skillIndex+1)%8)
+   }else if(active===6&&!hud.open)$('#fullPreview').click()
+   else activate()
+  }
+  drag=null
+ }
+ el.onpointerenter=()=>{hoverTarget=1}
+ el.onpointerleave=()=>{hoverTarget=0}
+}
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(36,1,.1,90),compiled=new Map()
+let renderer=null,software=false,lowPower=false,pixels=0,quality=1.35,fpsSamples=0,average=16,frameCount=0
+function useGL(){
+ try{
+  let gl=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'})
+  if(!gl)return
+  renderer=new T.WebGLRenderer({canvas,context:gl,alpha:true,antialias:true})
+  const ext=gl.getExtension('WEBGL_debug_renderer_info')
+  software=!!ext&&/swiftshader|llvmpipe|software/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL))
+  quality=software?.84:Math.min(1.65,Math.max(1.18,devicePixelRatio))
+  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();renderer=null;dirty=true;replaceWithStill()})
+  canvas.addEventListener('webglcontextrestored',()=>{pixels=0;dirty=true;useGL()})
+ }catch{renderer=null}
+}
+function getModel(i){
+ if(!compiled.has(i)){
+  const root=group(scene)
+  root.visible=false
+  const update=builders[i](root)
+  compiled.set(i,{root,update})
+ }
+ return compiled.get(i)
+}
+function replaceWithStill(){
+ stage.classList.add('off')
+ const which=intro?10:hud.open?2:active
+ const url='assets/scene-'+which+(which===6?'-'+siteIndex:'')+'.webp'
+ $('#still').style.filter=hud.open?'hue-rotate('+[0,154,-27][spectrum]+'deg) brightness('+(boosted?1.65:1)+')':''
+ if($('#still').getAttribute('src')!==url)$('#still').src=url
+}
+const tints=[[.028,.23,1],[1,.32,.04],[.12,.86,1]]
+function renderModel(id,t,p,size){
+ if(size!==pixels){pixels=size;renderer.setSize(size,size,false)}
+ const {root,update}=getModel(id)
+ for(let [i,set] of compiled)set.root.visible=i===id
+ let c=hud.open?tints[spectrum]:id===3?[1,.041,.018]:id===4?tints[2]:tints[0]
+ shared.tint.value.set(...c)
+ shared.time.value=t
+ shared.power.value=id===10?.17:1
+ shared.boost.value=(boosted?1.2:0)+pulse*.63+talk*.24
+ let rotation=dragAngle+(intro?1.04*(1-introTime):0)
+ root.rotation.set(angle.y*.34+p*.55,angle.x*.42+rotation+p*.65,.04*sin(t)+p*.22)
+ root.position.y=reduce.matches?0:.052*sin(.84*t+id)
+ const s=(id===10&&intro?.83:id===7?.91:id===4?.9:1)*(1+pulse*.042+talk*.03*sin(t*7))
+ root.scale.setScalar(s)
+ camera.position.set(-angle.x*.49,angle.y*.3,8.8-p*2.18+(intro?2.4*(1-introTime):0)+transition*.84)
+ camera.lookAt(0,0,0)
+ update(t,p)
+ renderer.render(scene,camera)
+ frameCount++
+}
+let last=0,elapsed=0,nowStart=0
+function frame(now){
+ requestAnimationFrame(frame)
+ if(document.hidden)return
+ if(!nowStart)nowStart=now
+ if(intro){
+  introTime=clamp((now-nowStart)/2040)
+  let value=Math.round(100*(1-(1-introTime)**1.55))
+  $('#count').textContent=two(value)+'%'
+  $('.boot b').style.width=value+'%'
+  $('#boottext').textContent=value<40?'Initializing experience':value<95?'Loading environment':'System online'
+  let w=Math.min(innerWidth*.8,innerHeight*.54)
+  place((innerWidth-w)/2,innerHeight*.435-w/2,w,clamp(introTime*3)*clamp((1-introTime)*10))
+  if(introTime>=1)finishIntro()
+ }else if(hud.open)frameHUD()
+ if(active===6&&!reduce.matches&&now-lastArtTime>65&&(renderer||zoom.open)){
+  lastArtTime=now
+  concept(siteIndex).animate(now*.001)
+ }
+ if(!renderer){if(dirty||intro)replaceWithStill();dirty=false;return}
+ if((details.open||zoom.open)&&!dirty)return
+ // A software rasterizer can take longer to finish one frame than an entire scroll.
+ // Keep video and navigation responsive, and render the models on interaction.
+ if(software&&!reduce.matches){
+  if(frameCount>5&&now-last>245&&!document.hidden)lowPower=true
+  let navigating=now-scrollStamp<210&&!hud.open&&!intro
+  let direct=drag||pulse>0||talk>0||Math.abs(dragAngle-dragGoal)>.018
+  if(lowPower&&!navigating&&!intro&&!direct&&!stage.classList.contains('off')&&dragAngle!==0&&!dirty)return
+  if(navigating||(!intro&&lowPower&&!direct&&!hud.open&&active!==7)){
+   if(dirty||!stage.classList.contains('off'))replaceWithStill()
+   last=now;dirty=false;return
+  }
+  if(lowPower&&!dirty&&!drag&&now-last<265)return
+  if(lowPower&&active===7&&!dirty&&!drag&&!hud.open&&!stage.classList.contains('off'))return
+  if(lowPower&&hud.open&&!dirty&&!drag&&!pulse)return
+ }
+ if(reduce.matches&&!dirty&&!drag)return
+ const delta=now-last
+ if(!dirty&&delta<(software?100:15.3))return
+ if(!dirty&&!intro&&delta<260&&delta>0){
+  average=.87*average+.13*delta
+  if(++fpsSamples===50){
+   if(average>(software?145:36))quality=Math.max(.7,quality*.85)
+   if(!software&&average<19)quality=Math.min(1.58,quality*1.05)
+   fpsSamples=0
+  }
+ }
+ const dt=Math.min(.1,delta*.001)
+ last=now;dirty=false
+ if(!reduce.matches)elapsed+=Math.min(.2,delta*.001)
+ const rate=reduce.matches||lowPower?1:1-Math.exp(-dt*7)
+ angle.x=mix(angle.x,reduce.matches?0:pointer.x,rate)
+ angle.y=mix(angle.y,reduce.matches?0:pointer.y,rate)
+ hovered=mix(hovered,hoverTarget,rate)
+ dragAngle=mix(dragAngle,dragGoal,rate)
+ journeyPos=mix(journeyPos,storyTarget,rate)
+ pulse=Math.max(0,pulse-(lowPower?Math.min(.4,delta*.001):dt)*.58)
+ transition=Math.max(0,transition-dt*1.18)
+ webTween=Math.max(0,webTween-dt*1.74)
+ const size=Math.round(clamp(stage.offsetWidth*quality,360,lowPower?440:software?700:1420))
+ try{
+  stage.classList.remove('off')
+  renderModel(intro?10:hud.open?2:active,elapsed,reduce.matches||hud.open||intro?0:position,size)
+ }catch(error){console.error(error);renderer=null;replaceWithStill()}
+}
+function finishIntro(){
+ if(!document.body.classList.contains('loading'))return
+ intro=false;document.body.classList.remove('loading')
+ $('main').inert=$('header').inert=$('footer').inert=false
+ transition=reduce.matches?0:1
+ measure()
+ if(!reduce.matches&&!location.hash){
+  const el=$('#home .copy')
+  el.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:640,easing:'ease-out'})
+ }
+}
+reduce.addEventListener('change',()=>{
+ currentFilm='';setFilm(active);finishIntro()
+ for(let el of $$('.copy')){el.style.opacity='';el.style.transform=''}
+ measure()
+})
+skip.onclick=finishIntro
+$('main').inert=$('header').inert=$('footer').inert=intro
+measure()
+if(!intro)finishIntro()
+useGL()
+if(intro&&renderer)getModel(10)
+if(renderer){
+ const warm=()=>getModel(0)
+ if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:1200});else setTimeout(warm,250)
+}
+document.fonts.ready.then(()=>{measure();dirty=true})
+requestAnimationFrame(frame)
+
+</script>
+</body>
+</html>
